@@ -1391,7 +1391,7 @@
    ========================================================= */
 const CONFIG = {
   // Il giorno (e l'ora) in cui avete le chiavi. Formato: AAAA-MM-GGTHH:MM:SS
-  target: "2027-05-13T18:00:00",
+  target: "2027-04-1T20:00:00",
 
   // Il giorno in cui avete deciso: serve a far aprire la porta piano piano.
   start: "2026-10-16T00:00:00",
@@ -1435,7 +1435,7 @@ const CONFIG = {
   // i due personaggi che si tengono per mano. "date" è "mese-giorno"; "**-16" vale per ogni 16 del mese.
   // Anteprima: ?data=2026-12-16 oppure ?ricorrenza=1 (la prima della lista).
   anniversaries: [
-    { date: "12-16", message: "Oggi è il mesiversario dei Popi! 💕" }
+    { date: "**-16", message: "Oggi è il mesiversario dei Popi! 💕" }
   ],
 
   // Carnevale e Pasqua cambiano data ogni anno: si scrivono rispetto alla Pasqua ("pasqua-47" =
@@ -1464,7 +1464,7 @@ const CONFIG = {
   // la fine del periodo, così la tappa risulta fatta solo quando è davvero passata.
   steps: [
     { title: "Sopralluogo Luigi e Zio Daniele", date: "2026-11-02", label: "inizio novembre", done: true },
-    { title: "Sopralluogo Popi e prime pulizie", date: "2026-12-20", label: "metà dicembre" },
+    { title: "Sopralluogo Popi e prime pulizie", date: "2026-12-20", label: "metà dicembre", done: true },
     { title: "Acquisto del letto", date: "2027-03-31", label: "fine marzo" },
     { title: "Ultime pulizie", date: "2027-05-01" },
     { title: "Prima notte", date: "target" }   // "target" = la data del countdown
