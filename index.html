@@ -382,6 +382,11 @@
   body.regali .deco-regali { display: block; }
   body.capodanno .deco-capodanno { display: block; }
 
+  /* Befana (5-6 gennaio) e San Valentino (13-14 febbraio) */
+  .deco-befana, .deco-sanvalentino { display: none; }
+  body.befana .deco-befana { display: block; }
+  body.sanvalentino .deco-sanvalentino { display: block; }
+
   /* 24 e 25 dicembre: i Popi scartano i regali, Babbo Natale attraversa il cielo */
   .lid {
     transform-box: fill-box;
@@ -404,6 +409,22 @@
     72%           { opacity: 1; transform: scale(1.2) rotate(20deg); }
     90%           { opacity: 0; transform: scale(0.6); }
   }
+
+  /* Befana: attraversa il cielo sulla scopa, un po' ondeggiando */
+  .befana-volo { animation: befanafly 13s linear forwards; }
+  @keyframes befanafly {
+    0%   { transform: translate(-110px, 100px) rotate(-6deg); }
+    20%  { transform: translate(50px, 62px) rotate(-4deg); }
+    40%  { transform: translate(180px, 76px) rotate(3deg); }
+    55%  { transform: translate(285px, 48px) rotate(-3deg); }
+    75%  { transform: translate(410px, 68px) rotate(5deg); }
+    100% { transform: translate(620px, 104px) rotate(9deg); }
+  }
+  /* Calze alla finestra che dondolano piano, cuoricini del festone che pulsano */
+  .sock { transform-box: fill-box; transform-origin: 50% 0; animation: sockswing 3.2s ease-in-out infinite alternate; }
+  @keyframes sockswing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .hb { transform-box: fill-box; transform-origin: center; animation: hbeat 1.3s ease-in-out infinite alternate; }
+  @keyframes hbeat { from { transform: scale(.82); } to { transform: scale(1.14); } }
 
   .santa { animation: santafly 11s linear forwards; }
   @keyframes santafly {
@@ -457,6 +478,7 @@
   body.compleanno .deco-compleanno { display: block; }
   body.compleanno .deco-halloween, body.compleanno .deco-natale, body.compleanno .deco-carnevale,
   body.compleanno .deco-pasqua, body.compleanno .deco-liberazione, body.compleanno .deco-lavoratori,
+  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino,
   body.compleanno .deco.pumpkins { display: none; }
 
   .birthday {
@@ -792,7 +814,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .door-leaf, .spill { transition: none; }
-    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .flag, .flame { animation: none; }
+    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .flag, .flame { animation: none; }
     .smoke { opacity: 0.55; }
     .drop, .flake { animation: none; transform: translate(var(--x), var(--y)); }
     .tree { animation: none; transform: rotate(var(--lean, 0deg)); }
@@ -812,6 +834,7 @@
     <div class="scene">
     <svg class="door-svg" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="La nostra casetta">
       <defs>
+        <path id="hrt" d="M0 4C-4.6 .8 -5.6 -1.3 -5.6 -2.9C-5.6 -5 -3.7 -6 -2.1 -6C-1 -6 0 -5.3 0 -4.5C0 -5.3 1 -6 2.1 -6C3.7 -6 5.6 -5 5.6 -2.9C5.6 -1.3 4.6 .8 0 4Z"/>
         <clipPath id="sceneClip"><rect width="480" height="400" rx="28"/></clipPath>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
           <stop id="skyTop" offset="0" stop-color="var(--sky-top)"/>
@@ -938,6 +961,22 @@
         <ellipse class="bush" cx="156" cy="337" rx="12" ry="8"/>
         <ellipse class="bush" cx="340" cy="331" rx="20" ry="12"/>
         <ellipse class="bush" cx="324" cy="337" rx="12" ry="8"/>
+
+<!-- BEFANA (5-6 gennaio): calze appese alle finestre e la scopa vicino alla porta -->
+        <g class="deco deco-befana">
+          <path d="M142 284Q171 292 200 284" fill="none" stroke="#6B4B3A" stroke-width="1.2"/>
+          <g transform="translate(150 287)"><g class="sock" style="animation-delay:-0.0s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#D1495B"/><path d="M0 8H7" stroke="#FBF6EA" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <g transform="translate(167 289)"><g class="sock" style="animation-delay:-0.6s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#2E7D4F"/><path d="M0 8H7" stroke="#F2C94C" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <g transform="translate(184 287)"><g class="sock" style="animation-delay:-1.2s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#4D8BFF"/><path d="M0 8H7" stroke="#FBF6EA" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <path d="M288 284Q317 292 346 284" fill="none" stroke="#6B4B3A" stroke-width="1.2"/>
+          <g transform="translate(296 287)"><g class="sock" style="animation-delay:-0.0s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#B05FD6"/><path d="M0 8H7" stroke="#F2C94C" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <g transform="translate(313 289)"><g class="sock" style="animation-delay:-0.6s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#F2C94C"/><path d="M0 8H7" stroke="#D1495B" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <g transform="translate(330 287)"><g class="sock" style="animation-delay:-1.2s"><path d="M0 0h7v13q0 4 3.2 4h2.6a2.6 2.6 0 0 1 0 5h-6.6Q0 22 0 16Z" fill="#D1495B"/><path d="M0 8H7" stroke="#FBF6EA" stroke-width="2"/><rect x="-.7" y="-.4" width="8.4" height="3.6" rx="1.2" fill="#FBF6EA"/><circle cx="2" cy="-1.4" r="1.5" fill="#F2C94C"/><circle cx="5.2" cy="-1.1" r="1.3" fill="#F08AA5"/></g></g>
+          <path d="M283 296L292 341" stroke="#7A5532" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M288 337L299 335L303 352L286 353Z" fill="#C9A24A"/>
+          <path d="M290 339L289 352M294 338L294.5 352M298 337L299 351" stroke="#8A6C3A" stroke-width=".8"/>
+          <path d="M287 337H300" stroke="#6B4B3A" stroke-width="2"/>
+        </g>
 
         <!-- foglie cadute / fiori sul prato (disegnati da JavaScript) -->
         <g id="groundDetails"></g>
@@ -1177,6 +1216,35 @@
             </g>
           </g>
 
+          <!-- SAN VALENTINO (13-14 febbraio): festone di cuori sotto il tetto -->
+          <g class="deco deco-sanvalentino">
+            <path d="M118 214Q138 226 158 214Q178 226 198 214Q218 226 238 214Q258 226 278 214Q298 226 318 214Q338 226 358 214" fill="none" stroke="#B93A4C" stroke-width="1.1"/>
+            <g transform="translate(124.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.00s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(132.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.26s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(144.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.52s"><use href="#hrt" fill="#FBF6EA"/></g></g>
+            <g transform="translate(152.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.78s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(164.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-1.04s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(172.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.00s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(184.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.26s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(192.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.52s"><use href="#hrt" fill="#FBF6EA"/></g></g>
+            <g transform="translate(204.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.78s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(212.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-1.04s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(224.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.00s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(232.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.26s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(244.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.52s"><use href="#hrt" fill="#FBF6EA"/></g></g>
+            <g transform="translate(252.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.78s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(264.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-1.04s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(272.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.00s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(284.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.26s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(292.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.52s"><use href="#hrt" fill="#FBF6EA"/></g></g>
+            <g transform="translate(304.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.78s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(312.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-1.04s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(324.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.00s"><use href="#hrt" fill="#E5483C"/></g></g>
+            <g transform="translate(332.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.26s"><use href="#hrt" fill="#F08AA5"/></g></g>
+            <g transform="translate(344.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.52s"><use href="#hrt" fill="#FBF6EA"/></g></g>
+            <g transform="translate(352.0 222.4) scale(.74)"><g class="hb" style="animation-delay:-0.78s"><use href="#hrt" fill="#E5483C"/></g></g>
+          </g>
+
           <!-- NATALE: lucine sul tetto, stella e luci dell'alberello -->
           <g class="deco deco-natale">
             <path d="M118 214Q138 226 158 214Q178 226 198 214Q218 226 238 214Q258 226 278 214Q298 226 318 214Q338 226 358 214" fill="none" stroke="#3A2E2A" stroke-width="1.2"/>
@@ -1247,6 +1315,12 @@
                 <circle cx="240" cy="252" r="9" fill="none" stroke="#2E6B3A" stroke-width="5"/>
                 <circle cx="234" cy="247" r="1.6" fill="#E5483C"/><circle cx="247" cy="256" r="1.6" fill="#E5483C"/><circle cx="236" cy="258" r="1.6" fill="#E5483C"/>
                 <polygon points="240,261 234,268 240,265 246,268" fill="#E5483C"/>
+              </g>
+              <g class="deco deco-sanvalentino">
+                <use href="#hrt" transform="translate(240 255) scale(3.1)" fill="none" stroke="#D1495B" stroke-width="1.5"/>
+                <circle cx="231.5" cy="248" r="2.1" fill="#F08AA5"/><circle cx="240" cy="246.6" r="2.1" fill="#FBF6EA"/><circle cx="248.5" cy="248" r="2.1" fill="#F08AA5"/>
+                <circle cx="228.6" cy="255" r="2" fill="#E5483C"/><circle cx="251.4" cy="255" r="2" fill="#E5483C"/><circle cx="234.5" cy="262.5" r="2" fill="#F08AA5"/><circle cx="245.5" cy="262.5" r="2" fill="#F08AA5"/>
+                <path d="M240 267L236 272L240 270.5L244 272Z" fill="#F2C94C"/>
               </g>
               <g class="deco deco-carnevale">
                 <path d="M225 250Q240 241 255 250Q258 261 249 263Q245 257 240 261Q235 257 231 263Q222 261 225 250Z" fill="#FBF6EA" stroke="#C79A2B" stroke-width="1.6"/>
@@ -1351,7 +1425,7 @@
 
           <!-- RICORRENZA: i due Popi, davanti alla porta -->
           <g>
-                  <g class="deco deco-anniversario">
+                  <g class="deco deco-anniversario deco-sanvalentino">
             <ellipse cx="240" cy="372.4" rx="26" ry="2.6" fill="#000" opacity=".13"/>
             <g transform="translate(224 372) scale(.92)">
               <rect x="-5" y="-14" width="4.2" height="12" fill="#2E4057"/><rect x="0.8" y="-14" width="4.2" height="12" fill="#2E4057"/>
@@ -1381,7 +1455,7 @@
           </g>
 
           <!-- RICORRENZA: cuoricino sopra i due Popi -->
-          <g class="deco deco-anniversario">
+          <g class="deco deco-anniversario deco-sanvalentino">
             <g transform="translate(240 310)"><path class="love" d="M0 3C-5 -.6 -6.4 -3 -6.4 -5C-6.4 -7.6 -4 -9 -2 -9C-.7 -9 0 -8 0 -7.3C0 -8 .7 -9 2 -9C4 -9 6.4 -7.6 6.4 -5C6.4 -3 5 -.6 0 3Z" fill="#E5483C"/></g>
           </g>
 
@@ -1425,7 +1499,7 @@
           <g class="hit deco deco-natale" id="hitTree" role="button" tabindex="0" aria-label="L'albero di Natale: tocca per far brillare le luci">
             <title>L'albero</title><rect x="343" y="205" width="110" height="152"/>
           </g>
-          <g class="hit deco deco-anniversario deco-regali deco-capodanno" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
+          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
             <title>I Popi</title><rect x="210" y="314" width="60" height="60"/>
           </g>
         </g>
@@ -1536,7 +1610,11 @@ const CONFIG = {
     lavoratori:  { from: "04-29",   to: "05-01",    emoji: "🛠️" },   // 1 maggio, Festa dei lavoratori
     regali:      { from: "12-24",   to: "12-25",    emoji: "🎁" },    // i due Popi che scartano i regali
     babbo:       { from: "12-24",   to: "12-25",    emoji: "" },      // Babbo Natale con la slitta attraversa il cielo
-    capodanno:   { from: "12-31",   to: "01-01",    emoji: "🎆" }       // i Popi brindano; fuochi d'artificio quando è buio
+    capodanno:   { from: "12-31",   to: "01-01",    emoji: "🎆" },      // i Popi brindano; fuochi d'artificio quando è buio
+    befana:      { from: "01-05",   to: "01-06",    emoji: "🧹",         // calze alle finestre, la Befana passa sulla scopa
+                   message: "La Befana vien di notte… e stavolta si ferma anche da voi! 🧹" },
+    sanvalentino: { from: "02-13",  to: "02-14",    emoji: "💘",         // festone di cuori, cuore sulla porta, i Popi fuori
+                   message: "Buon San Valentino, Popi! 💘" }
   },
 
   // La frase in fondo. Lasciala vuota ("") finché non l'avete scelta: in quel caso non viene mostrata.
@@ -1820,6 +1898,8 @@ function shape(kind, c) {
       return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#B9CADB" stroke-width="1.5"/></svg>';
     case "petal":
       return '<svg viewBox="0 0 24 24"><path d="M12 2C21 6 21 17 12 22C3 17 3 6 12 2Z" fill="' + c + '"/></svg>';
+    case "heart":
+      return '<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 7.6C2 4.6 4.3 3 6.6 3C9 3 11 4.4 12 6.2C13 4.4 15 3 17.4 3C19.7 3 22 4.6 22 7.6C22 11 20 15 12 21Z" fill="' + c + '"/></svg>';
     default:
       return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="' + c + '"/></svg>';
   }
@@ -1915,6 +1995,27 @@ function initScene(key) {
 }
 
 // Coriandoli che cadono durante il Carnevale (si sommano ai fiocchi, alle foglie...).
+// San Valentino: cuoricini rosa e rossi che scendono piano insieme alla neve.
+function addHearts() {
+  const cols = ["#E5483C", "#F08AA5", "#FF6B8B", "#D1495B", "#F7B4C6"];
+  const n = window.innerWidth < 720 ? 8 : 14;
+  const sky = $("sky");
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "fall";
+    const size = 11 + Math.random() * 9, dur = 11 + Math.random() * 9;
+    p.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+    p.style.setProperty("--y", (Math.random() * 95).toFixed(1) + "vh");
+    p.style.setProperty("--s", size.toFixed(0) + "px");
+    p.style.setProperty("--d", dur.toFixed(1) + "s");
+    p.style.setProperty("--dl", (-Math.random() * dur).toFixed(1) + "s");
+    p.style.setProperty("--sw", (3 + Math.random() * 3).toFixed(1) + "s");
+    p.style.setProperty("--o", "0.9");
+    p.innerHTML = shape("heart", cols[i % cols.length]);
+    sky.appendChild(p);
+  }
+}
+
 function addConfetti() {
   const cols = ["#E5483C", "#F2C94C", "#46B36B", "#4D8BFF", "#B05FD6", "#F08AA5"];
   const n = window.innerWidth < 720 ? 10 : 18;
@@ -1965,11 +2066,15 @@ function initSeason() {
   const ricorrenze = anniversariesToday(today);
   document.body.classList.toggle("anniversario", ricorrenze.length > 0);
   const an = $("anniversary");
-  an.hidden = ricorrenze.length === 0;
-  if (ricorrenze.length) an.textContent = ricorrenze.map(a => a.message).join(" ");
+  // La frase sotto il titolo: i messaggi delle ricorrenze e quelli delle feste che ne hanno uno (CONFIG.holidays).
+  const frasi = ricorrenze.map(a => a.message)
+    .concat(compleanni.length ? [] : feste.filter(k => CONFIG.holidays[k].message).map(k => CONFIG.holidays[k].message));
+  an.hidden = frasi.length === 0;
+  if (frasi.length) an.textContent = frasi.join(" ");
 
   initScene(key);
   if (feste.indexOf("carnevale") >= 0 || compleanni.length) addConfetti();
+  if (feste.indexOf("sanvalentino") >= 0 && !compleanni.length) addHearts();
   $("who").textContent = CONFIG.names + " · " + s.emoji + " " + s.label +
     feste.filter(k => CONFIG.holidays[k].emoji).map(k => " " + CONFIG.holidays[k].emoji).join("") + (compleanni.length ? " 🎂" : "") + (ricorrenze.length ? " 💕" : "");
 
@@ -2469,9 +2574,50 @@ function santaFly() {
   if (AUDIO) AUDIO.engine.bells(AUDIO.ctx.currentTime + 2);
 }
 
+/* ---------- Befana (5 e 6 gennaio) ---------- */
+// La Befana sulla scopa, con la sacca dei dolci e il cappello a punta, rivolta a destra.
+function befanaSvg() {
+  return '<g transform="scale(.92)">' +
+    '<circle cx="-52" cy="8" r="1.8" fill="#F08AA5" opacity=".8"/><circle cx="-62" cy="3" r="1.6" fill="#FFD34D" opacity=".7"/><circle cx="-72" cy="9" r="1.4" fill="#7FD1A8" opacity=".55"/><circle cx="-82" cy="4" r="1.2" fill="#F08AA5" opacity=".4"/><circle cx="-92" cy="8" r="1" fill="#FFD34D" opacity=".3"/>' +
+    '<path d="M-24 5L-26 11" stroke="#6B4B3A" stroke-width="1"/><path d="M-32 12Q-34 24 -24 25Q-16 24 -19 12Q-25 10 -32 12Z" fill="#C2A56B"/><path d="M-31.5 12.5Q-25.5 15 -19.5 12.5" stroke="#8A6C3A" fill="none" stroke-width="1.2"/><circle cx="-24" cy="19" r="2" fill="#F08AA5"/>' +
+    '<path d="M-26 6L30 -2" stroke="#7A5532" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M-28 6L-46 -2L-49 5L-46 12Z" fill="#C9A24A"/><path d="M-30 6L-47 2M-30 7.5L-46.5 7M-29.5 8.5L-45 11" stroke="#8A6C3A" stroke-width=".8" fill="none"/><path d="M-28 3.5V9.5" stroke="#6B4B3A" stroke-width="2"/>' +
+    '<path d="M-9 0Q-6 14 4 11Q9 8 8 -1Z" fill="#B5473A"/><path d="M-4 5H1V9H-4Z" fill="#4D8BFF" opacity=".8"/><path d="M2 2H6V6H2Z" fill="#F2C94C" opacity=".85"/>' +
+    '<path d="M3 10L9 17M9 17L13 17" stroke="#3A2E2A" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path d="M-9 0Q-13 -14 0 -17Q12 -15 8 -1Z" fill="#6A4B8C"/><path d="M-7 -5Q0 -2 7 -5" stroke="#4E3570" stroke-width="1.2" fill="none"/>' +
+    '<path d="M4 -10L14 -3" stroke="#6A4B8C" stroke-width="3.4" stroke-linecap="round"/><circle cx="15" cy="-2.4" r="2" fill="#E8C8A0"/>' +
+    '<path d="M-5 -21Q-12 -17 -9 -9Q-6 -13 -3 -15Z" fill="#EDEAE2"/>' +
+    '<circle cx="2" cy="-22" r="4.8" fill="#E8C8A0"/><path d="M6 -22.6L10.5 -20.6L6.2 -19.6Z" fill="#D9A97E"/><circle cx="3.6" cy="-23" r=".7" fill="#3A2E2A"/><path d="M3 -18.2Q5 -17.4 6.6 -18.6" stroke="#A8674B" stroke-width=".7" fill="none"/>' +
+    '<path d="M-3.4 -23.4Q2 -28.6 7 -24.4L6.2 -22.6Q2 -26 -2.6 -22.4Z" fill="#D1495B"/>' +
+    '<ellipse cx="2" cy="-26.5" rx="8" ry="2" fill="#2A2530"/><path d="M-3.4 -26.5Q1 -34 3 -43Q6 -34 7.4 -26.5Z" fill="#2A2530"/><path d="M-1 -29H5.6" stroke="#D1495B" stroke-width="1.4"/>' +
+    '</g>';
+}
+
+function befanaFly() {
+  if (reduceMotion) return;
+  const layer = $("flyers");
+  if (layer.querySelector(".befana-volo")) return;
+  const g = document.createElementNS(SVGNS, "g");
+  g.setAttribute("class", "befana-volo");
+  g.innerHTML = befanaSvg();
+  g.addEventListener("animationend", e => { if (e.target === g) g.remove(); });
+  layer.appendChild(g);
+}
+
+// A San Valentino ogni tanto dei cuoricini salgono dai Popi.
+function scheduleLove() {
+  setTimeout(() => {
+    if (document.body.classList.contains("sanvalentino") && !document.hidden) popHearts(226 + Math.random() * 28, 318, 3, 8);
+    scheduleLove();
+  }, (6 + Math.random() * 5) * 1000);
+}
+
 function scheduleSanta(first) {
   setTimeout(() => {
-    if (document.body.classList.contains("babbo") && !document.hidden) santaFly();
+    if (!document.hidden) {
+      if (document.body.classList.contains("babbo")) santaFly();
+      else if (document.body.classList.contains("befana")) befanaFly();
+    }
     scheduleSanta(false);
   }, (first ? 4 + Math.random() * 4 : 28 + Math.random() * 22) * 1000);
 }
@@ -2566,6 +2712,12 @@ function popHearts(x, y, n, spread) {
 // Tocco sul cielo: di giorno passano gli uccellini, di notte una stella cadente.
 function skyTap() {
   if (document.body.classList.contains("babbo")) { santaFly(); return; }
+  if (document.body.classList.contains("befana")) { befanaFly(); return; }
+  if (document.body.classList.contains("sanvalentino")) {
+    popHearts(70 + Math.random() * 120, 170 + Math.random() * 60, 4, 14);
+    popHearts(250 + Math.random() * 120, 150 + Math.random() * 60, 4, 14);
+    return;
+  }
   if (document.body.classList.contains("capodanno")) {
     const n = 2 + Math.floor(Math.random() * 2);
     for (let i = 0; i < n; i++) {
@@ -2601,6 +2753,7 @@ function initCreatures() {
   buildFireflies();
   scheduleBirds(true);
   scheduleSanta(true);
+  scheduleLove();
   scheduleFireworks();
   activate($("hitCat"), petCat);
   activate($("hitCouple"), () => {
