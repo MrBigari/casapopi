@@ -200,7 +200,7 @@
     text-align: left;
   }
 
-  .steps h2 {
+  .steps h2, .home h2 {
     font-size: 1.05rem;
     font-weight: 500;
     color: var(--ink-soft);
@@ -266,9 +266,47 @@
 
   .step.next .step-title { font-weight: 800; }
 
+  /* ---------- La nostra casa si riempie ---------- */
+  .home {
+    margin: clamp(2.2rem, 6vw, 3.5rem) auto 0;
+    max-width: 36rem;
+    text-align: left;
+  }
+  .home ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .thing {
+    flex: 1 1 4.6rem;
+    max-width: 6rem;
+    padding: 0.7rem 0.35rem 0.6rem;
+    text-align: center;
+    border-radius: 1rem;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    background: color-mix(in srgb, var(--wall) 55%, transparent);
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .thing svg { display: block; width: 3.6rem; height: 3.6rem; margin: 0 auto 0.35rem; }
+  .thing-name { display: block; font-size: 0.82rem; line-height: 1.2; font-weight: 500; }
+  .thing-note { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--ink-soft); }
+  .thing.soon { border-style: dashed; background: transparent; cursor: default; }
+  .thing.soon svg { filter: grayscale(1); opacity: 0.38; }
+  .thing.soon .thing-name { color: var(--ink-soft); }
+  .thing.hop svg { animation: thinghop 0.5s ease; }
+  @keyframes thinghop {
+    30% { transform: translateY(-7px) rotate(-4deg); }
+    60% { transform: translateY(0) rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .thing.hop svg { animation: none; } }
+
   /* Striscia orizzontale su schermi larghi; su telefono resta in verticale */
   @media (min-width: 721px) {
-    .steps { max-width: none; }
+    .steps, .home { max-width: none; }
+    .home ul { justify-content: center; }
 
     .steps ol {
       display: grid;
@@ -1544,6 +1582,11 @@
   <h2>Le tappe</h2>
   <ol id="steps"></ol>
 </section>
+
+<section class="home" id="homeSection" hidden>
+  <h2>La nostra casa si riempie</h2>
+  <ul id="homeItems"></ul>
+</section>
 </div>
 
 <script>
@@ -1635,6 +1678,16 @@ const CONFIG = {
     { title: "Prima notte", date: "target" }   // "target" = la data del countdown
   ],
 
+  // Le cose per la casa. have: true = già comprato (a colori). Con soon: "fine febbraio"
+  // invece resta un segnaposto tratteggiato "in arrivo": quando lo comprate, sostituite
+  // soon con have: true. Icone: console, portatile, stoviglie, letto.
+  items: [
+    { icon: "console",   title: "Nintendo Wii",    have: true },
+    { icon: "portatile", title: "Nintendo Switch", have: true },
+    { icon: "stoviglie", title: "Piatti e posate", have: true },
+    { icon: "letto",     title: "Il letto",        soon: "fine febbraio" }
+  ],
+
   // Cosa mostrare quando il momento è arrivato.
   arrivedTitle: "Siamo a casa.",
   arrivedMessage: "Il countdown è finito. Adesso comincia tutto il resto.",
@@ -1690,6 +1743,68 @@ function setDoor(progress) {
   const scale = 1 - 0.82 * open;            // l'anta si "chiude" verso il cardine = si apre
   $("leaf").style.transform = "scaleX(" + scale.toFixed(3) + ")";
   $("spill").style.opacity = (0.15 + 0.85 * p).toFixed(2);
+}
+
+/* ---------- Le cose per la casa ---------- */
+// Icone stilizzate e generiche, senza marchi né copie dei prodotti. Disegnate in un quadrato 64x64.
+const THING_ICONS = {
+  // console da salotto: una scatola piatta con la lucina e un telecomando
+  console:
+    '<rect x="6" y="30" width="44" height="14" rx="3.5" fill="#F4EFE4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<rect x="11" y="35" width="22" height="2.6" rx="1.3" fill="#C9C2B3"/><circle cx="42" cy="37" r="2" fill="#46B36B"/>' +
+    '<rect x="34" y="44.5" width="22" height="13" rx="6.5" fill="#EDE6D6" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<path d="M41 48.5v6M38 51.5h6" stroke="#6B7A78" stroke-width="2" stroke-linecap="round"/><circle cx="49" cy="50" r="1.7" fill="#E5786B"/><circle cx="52.5" cy="53" r="1.7" fill="#2F8F9D"/>' +
+    '<path d="M18 22q4-8 12 0M14 17q8-12 20 0" fill="none" stroke="#C79A2B" stroke-width="2" stroke-linecap="round" opacity=".7"/>',
+  // console portatile: schermo al centro e due impugnature di colori diversi
+  portatile:
+    '<rect x="4" y="18" width="12" height="30" rx="6" fill="#2F8F9D" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<rect x="48" y="18" width="12" height="30" rx="6" fill="#2F8F9D" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<rect x="14" y="16" width="36" height="34" rx="4" fill="#2B3638" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<rect x="17.5" y="19.5" width="29" height="27" rx="2" fill="#9ADCE6"/>' +
+    '<path d="M22 40l6-8 5 6 4-4 6 6z" fill="#46B36B"/><circle cx="39" cy="26" r="3" fill="#FFD34D"/>' +
+    '<circle cx="10" cy="26" r="2.2" fill="#fff" opacity=".85"/><circle cx="54" cy="26" r="2.2" fill="#fff" opacity=".85"/>',
+  // piatto con forchetta e coltello
+  stoviglie:
+    '<circle cx="32" cy="32" r="16" fill="#FBF8F0" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>' +
+    '<circle cx="32" cy="32" r="10" fill="none" stroke="#C9C2B3" stroke-width="1.6"/><circle cx="32" cy="32" r="4" fill="#E9B44C" opacity=".85"/>' +
+    '<path d="M8 14v11q0 3 3 3t3-3V14M11 14v38M11 28v24" stroke="currentColor" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+    '<path d="M54 14q-6 4-6 16h6zM54 30v22" stroke="currentColor" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="#D9D4C6"/>',
+  // letto: testiera, materasso, cuscino e coperta
+  letto:
+    '<rect x="6" y="14" width="6" height="38" rx="2.5" fill="#8A5A3A"/><rect x="52" y="26" width="6" height="26" rx="2.5" fill="#8A5A3A"/>' +
+    '<rect x="10" y="34" width="44" height="12" rx="3" fill="#F4EFE4" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/>' +
+    '<rect x="13" y="28" width="15" height="8" rx="4" fill="#fff" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/>' +
+    '<path d="M28 36h26v8a3 3 0 0 1-3 3H28Z" fill="#2F8F9D"/><path d="M28 40h26" stroke="#fff" stroke-width="1.4" opacity=".7"/>' +
+    '<rect x="10" y="46" width="44" height="3" rx="1.5" fill="#8A5A3A"/>'
+};
+
+function renderHome() {
+  const things = CONFIG.items || [];
+  $("homeSection").hidden = things.length === 0;
+  const ul = $("homeItems");
+  ul.replaceChildren();
+  things.forEach(it => {
+    const li = document.createElement("li");
+    const have = it.have === true;
+    li.className = "thing" + (have ? "" : " soon");
+    li.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true">' + (THING_ICONS[it.icon] || THING_ICONS.letto) + '</svg>';
+    const name = document.createElement("span");
+    name.className = "thing-name";
+    name.textContent = it.title;
+    li.appendChild(name);
+    if (!have) {
+      const note = document.createElement("span");
+      note.className = "thing-note";
+      note.textContent = "in arrivo" + (it.soon ? " · " + it.soon : "");
+      li.appendChild(note);
+    }
+    if (have) {
+      li.addEventListener("click", () => {
+        li.classList.remove("hop"); void li.offsetWidth; li.classList.add("hop");
+      });
+    }
+    ul.appendChild(li);
+  });
 }
 
 function renderSteps() {
@@ -3161,6 +3276,7 @@ function init() {
 
   renderWhen();
   renderSteps();
+  renderHome();
   const running = render();
 
   // La porta parte chiusa e si apre una volta sola, all'arrivo.
