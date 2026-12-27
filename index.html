@@ -425,6 +425,9 @@
 
   /* Weekend a Londra: londra = decorazioni generali; -prima = valigia; -via = Popa sola; -coppia = i due Popi insieme */
   .deco-londra, .deco-londrap, .deco-londrav, .deco-londrac { display: none; }
+  .deco-pasquetta, .deco-uova { display: none; }
+  body.pasquetta .deco-pasquetta { display: block; }
+  body.pasqua .deco-uova { display: block; }
   body.londra .deco-londra { display: block; }
   body.londra-prima .deco-londrap { display: block; }
   body.londra-via .deco-londrav { display: block; }
@@ -491,6 +494,36 @@
     100% { transform: translate(560px, 112px) rotate(8deg); }
   }
   .steam { animation: steamup 2.6s ease-in-out infinite; }
+
+  /* Pasqua: pulcino che passeggia e becchetta, coniglietto che salta, uova da trovare */
+  .chick-walk { animation: chickwalk 15s ease-in-out infinite; }
+  .chick-head { animation: peck 1.7s ease-in-out infinite; }
+  .chick-hop  { animation: chickhop .5s ease-out; }
+  @keyframes chickwalk {
+    0%, 8%   { transform: translate(0, 0) scaleX(1); }
+    38%      { transform: translate(24px, 0) scaleX(1); }
+    42%, 52% { transform: translate(24px, 0) scaleX(-1); }
+    82%      { transform: translate(0, 0) scaleX(-1); }
+    86%, 100% { transform: translate(0, 0) scaleX(1); }
+  }
+  @keyframes peck { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(38deg); } 70% { transform: rotate(4deg); } 78% { transform: rotate(38deg); } 86% { transform: rotate(0); } }
+  @keyframes chickhop { 0% { transform: translateY(0); } 40% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
+  .bunny-run   { animation: bunnyrun 13s linear forwards; cursor: pointer; }
+  .bunny-run.rev { animation-name: bunnyrunrev; }
+  .bunny-hop   { animation: bunnyhop .62s ease-in-out infinite; }
+  .bunny-jump  { animation: bunnyjump .7s ease-out; }
+  @keyframes bunnyrun    { from { transform: translateX(-40px); } to { transform: translateX(520px); } }
+  @keyframes bunnyrunrev { from { transform: translateX(520px); } to { transform: translateX(-40px); } }
+  @keyframes bunnyhop    { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-11px) rotate(-6deg); } }
+  @keyframes bunnyjump   { 0% { transform: translateY(0); } 40% { transform: translateY(-24px); } 100% { transform: translateY(0); } }
+  .egg-drop { animation: eggdrop 24s ease-in forwards; }
+  @keyframes eggdrop { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  .uovo-g { cursor: pointer; }
+  .uovo-twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
+  .uovo-trovato { animation: uovopop .7s ease-out forwards; pointer-events: none; }
+  @keyframes uovopop { 0% { opacity: 1; transform: translateY(0) scale(1); } 40% { opacity: 1; transform: translateY(-16px) scale(1.5); } 100% { opacity: 0; transform: translateY(-26px) scale(.4); } }
+  #uova.fatto { font-weight: 700; }
   @keyframes steamup { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-4px); } }
 
   .santa { animation: santafly 11s linear forwards; }
@@ -545,7 +578,7 @@
   body.compleanno .deco-compleanno { display: block; }
   body.compleanno .deco-halloween, body.compleanno .deco-natale, body.compleanno .deco-carnevale,
   body.compleanno .deco-pasqua, body.compleanno .deco-liberazione, body.compleanno .deco-lavoratori,
-  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra,
+  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra, body.compleanno .deco-pasquetta, body.compleanno .deco-uova,
   body.compleanno .deco.pumpkins { display: none; }
 
   .birthday {
@@ -881,7 +914,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .door-leaf, .spill { transition: none; }
-    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .steam, .flag, .flame { animation: none; }
+    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .steam, .chick-walk, .chick-head, .uovo-twinkle, .flag, .flame { animation: none; }
     .smoke { opacity: 0.55; }
     .drop, .flake { animation: none; transform: translate(var(--x), var(--y)); }
     .tree { animation: none; transform: rotate(var(--lean, 0deg)); }
@@ -1172,8 +1205,34 @@
           <path d="M306 328H336M308 333H334" stroke="#8A5A3A" stroke-width="1.2"/>
           <path d="M306 322Q321 298 336 322" fill="none" stroke="#8A5A3A" stroke-width="3" stroke-linecap="round"/>
           <ellipse cx="313" cy="321" rx="4.4" ry="5.6" fill="#F29BB5"/><ellipse cx="322" cy="319" rx="4.4" ry="5.6" fill="#F6D45A"/><ellipse cx="331" cy="321" rx="4.4" ry="5.6" fill="#9FD3F0"/>
-          <circle cx="232" cy="372" r="9" fill="#F6D45A"/><circle cx="238" cy="364" r="6" fill="#F6D45A"/>
-          <polygon points="243,364 249,366 243,368" fill="#F08A3C"/><circle cx="240" cy="362.5" r="1.1" fill="#3A2E2A"/>
+        </g>
+        <!-- il pulcino passeggia sul vialetto e becchetta -->
+        <g class="deco deco-pasqua">
+          <g transform="translate(180 380)"><g id="chickHop"><g class="chick-walk">
+            <path d="M-2 0v-4M3 0v-4M-4 0h4M1 0h4" stroke="#F08A3C" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="0" cy="-9" rx="9" ry="8" fill="#F6D45A"/><ellipse cx="-2" cy="-8.5" rx="4.4" ry="3.2" fill="#EBBE3A"/>
+            <path d="M-8 -12l-3 -3 4 1z" fill="#F6D45A"/>
+            <g transform="translate(6 -17)"><g class="chick-head"><circle r="6" fill="#F6D45A"/>
+              <polygon points="5,-1.4 10.4,0.4 5,2.2" fill="#F08A3C"/><circle cx="2.2" cy="-1.6" r="1.1" fill="#3A2E2A"/><circle cx="-0.6" cy="2" r="1.5" fill="#F29BB5" opacity=".5"/>
+              <path d="M-1 -6q1 -3 3 -2.6" fill="none" stroke="#EBBE3A" stroke-width="1.2" stroke-linecap="round"/></g></g>
+          </g></g></g>
+        </g>
+
+        <!-- PASQUETTA: plaid a quadri, cestino e bicchieri -->
+        <g class="deco deco-pasquetta">
+          <polygon points="192,372 288,372 300,392 180,392" fill="#FFFDF6" stroke="#E5483C" stroke-width="1"/>
+          <polygon points="192,372 200,372 190.0,392 180.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="208,372 216,372 210.0,392 200.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="224,372 232,372 230.0,392 220.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="240,372 248,372 250.0,392 240.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="256,372 264,372 270.0,392 260.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="272,372 280,372 290.0,392 280.0,392" fill="#E5483C" opacity=".85"/>
+          <polygon points="189,380 291,380 293,384 187,384" fill="#E5483C" opacity=".4"/>
+          <path d="M197 386H219L216 394H200Z" fill="#B98550"/><path d="M199 389H217" stroke="#8A5A3A" stroke-width="1"/>
+          <path d="M199 386Q208 376 217 386" fill="none" stroke="#8A5A3A" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="203" cy="385" rx="3.4" ry="4.4" fill="#F29BB5"/><ellipse cx="210" cy="384" rx="3.4" ry="4.4" fill="#F6D45A"/>
+          <rect x="264" y="383" width="6" height="6" rx="1.2" fill="#E5483C"/><rect x="274" y="385" width="6" height="6" rx="1.2" fill="#F6D45A"/>
+          <circle cx="252" cy="388" r="3.4" fill="#D9452F"/><path d="M252 384.6q1.4-2 3-2" stroke="#5E9A4C" stroke-width="1.2" fill="none" stroke-linecap="round"/>
         </g>
 
         <!-- 25 APRILE: tricolore -->
@@ -1579,9 +1638,48 @@
             </g>
           </g>
 
-          <!-- RICORRENZA: i due Popi, davanti alla porta -->
+
+          <!-- PASQUA: cinque uova nascoste da trovare (toccandole) -->
+          <g class="deco deco-uova">
+            <g id="uovo1" class="uovo-g" transform="translate(151 326)"><ellipse rx="4.6" ry="5.8" fill="#F29BB5"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="#fff" stroke-width="1.2" fill="none"/><ellipse class="bush" cx="5" cy="10.5" rx="12" ry="8"/><path class="uovo-twinkle" d="M6 -11L6.8 -8.8L9 -8L6.8 -7.2L6 -5L5.2 -7.2L3 -8L5.2 -8.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center"/></g>
+            <g id="uovo2" class="uovo-g" transform="translate(356 322)"><ellipse rx="4.6" ry="5.8" fill="#9FD3F0"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="#F6D45A" stroke-width="1.2" fill="none"/><ellipse class="bush" cx="-16" cy="9" rx="20" ry="12"/><path class="uovo-twinkle" d="M6 -11L6.8 -8.8L9 -8L6.8 -7.2L6 -5L5.2 -7.2L3 -8L5.2 -8.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center"/></g>
+            <g id="uovo3" class="uovo-g" transform="translate(70 350)"><ellipse rx="4.6" ry="5.8" fill="#F6D45A"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="#E5483C" stroke-width="1.2" fill="none"/><path d="M-8 6q2-6 3-9M-3 6q1-7 0-10M2 6q1-6 3-8M6 6q0-4 4-7" stroke="#5E9A4C" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="uovo-twinkle" d="M6 -10L6.8 -7.8L9 -7L6.8 -6.2L6 -4L5.2 -6.2L3 -7L5.2 -7.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center"/></g>
+            <g id="uovo4" class="uovo-g" transform="translate(430 352)"><ellipse rx="4.6" ry="5.8" fill="#C9A8EA"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="#fff" stroke-width="1.2" fill="none"/><path d="M-8 6q2-6 3-9M-3 6q1-7 0-10M2 6q1-6 3-8M6 6q0-4 4-7" stroke="#5E9A4C" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="uovo-twinkle" d="M-7 -9L-6.2 -6.8L-4 -6L-6.2 -5.2L-7 -3L-7.8 -5.2L-10 -6L-7.8 -6.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center"/></g>
+            <g id="uovo5" class="uovo-g" transform="translate(84 190)"><ellipse cx="0" cy="5" rx="9" ry="3.6" fill="#8A5A3A"/><path d="M-9 4q2 3 9 3.4t9 -3.4" stroke="#6B4228" stroke-width="1" fill="none"/><ellipse rx="4.6" ry="5.8" fill="#8DD0A0"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="#fff" stroke-width="1.2" fill="none"/><path class="uovo-twinkle" d="M7 -11L7.8 -8.8L10 -8L7.8 -7.2L7 -5L6.2 -7.2L4 -8L6.2 -8.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center"/></g>
+          </g>
+
+          <!-- PASQUA: ghirlanda di uova pastello lungo la gronda -->
+          <g class="deco deco-pasqua">
+            <path d="M118 214Q138 226 158 214Q178 226 198 214Q218 226 238 214Q258 226 278 214Q298 226 318 214Q338 226 358 214" fill="none" stroke="#7E9A5E" stroke-width="1.2"/>
+            <g transform="translate(123.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F29BB5"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(133.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F6D45A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#E5483C" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(143.0 223.0)"><ellipse rx="3.1" ry="4" fill="#9FD3F0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(153.0 223.0)"><ellipse rx="3.1" ry="4" fill="#C9A8EA"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#F6D45A" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(163.0 223.0)"><ellipse rx="3.1" ry="4" fill="#8DD0A0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(173.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F7B58A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(183.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F29BB5"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(193.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F6D45A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#E5483C" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(203.0 223.0)"><ellipse rx="3.1" ry="4" fill="#9FD3F0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(213.0 223.0)"><ellipse rx="3.1" ry="4" fill="#C9A8EA"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#F6D45A" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(223.0 223.0)"><ellipse rx="3.1" ry="4" fill="#8DD0A0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(233.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F7B58A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(243.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F29BB5"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(253.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F6D45A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#E5483C" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(263.0 223.0)"><ellipse rx="3.1" ry="4" fill="#9FD3F0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(273.0 223.0)"><ellipse rx="3.1" ry="4" fill="#C9A8EA"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#F6D45A" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(283.0 223.0)"><ellipse rx="3.1" ry="4" fill="#8DD0A0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(293.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F7B58A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(303.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F29BB5"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(313.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F6D45A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#E5483C" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(323.0 223.0)"><ellipse rx="3.1" ry="4" fill="#9FD3F0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(333.0 223.0)"><ellipse rx="3.1" ry="4" fill="#C9A8EA"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#F6D45A" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(343.0 223.0)"><ellipse rx="3.1" ry="4" fill="#8DD0A0"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+            <g transform="translate(353.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F7B58A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
+          </g>
+
+<!-- RICORRENZA: i due Popi, davanti alla porta -->
           <g>
-                  <g class="deco deco-anniversario deco-sanvalentino deco-londrac">
+                  <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta">
             <ellipse cx="240" cy="372.4" rx="26" ry="2.6" fill="#000" opacity=".13"/>
             <g transform="translate(224 372) scale(.92)">
               <rect x="-5" y="-14" width="4.2" height="12" fill="#2E4057"/><rect x="0.8" y="-14" width="4.2" height="12" fill="#2E4057"/>
@@ -1611,7 +1709,7 @@
           </g>
 
           <!-- RICORRENZA: cuoricino sopra i due Popi -->
-          <g class="deco deco-anniversario deco-sanvalentino deco-londrac">
+          <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta">
             <g transform="translate(240 310)"><path class="love" d="M0 3C-5 -.6 -6.4 -3 -6.4 -5C-6.4 -7.6 -4 -9 -2 -9C-.7 -9 0 -8 0 -7.3C0 -8 .7 -9 2 -9C4 -9 6.4 -7.6 6.4 -5C6.4 -3 5 -.6 0 3Z" fill="#E5483C"/></g>
           </g>
 
@@ -1655,9 +1753,15 @@
           <g class="hit deco deco-natale" id="hitTree" role="button" tabindex="0" aria-label="L'albero di Natale: tocca per far brillare le luci">
             <title>L'albero</title><rect x="343" y="205" width="110" height="152"/>
           </g>
-          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino deco-londrac" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
+          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino deco-londrac deco-pasquetta" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
             <title>I Popi</title><rect x="210" y="314" width="60" height="60"/>
           </g>
+          <g class="hit deco deco-uova" id="hitUovo1" role="button" tabindex="0" aria-label="Un uovo nascosto dietro il cespuglio"><title>Un uovo!</title><rect x="139" y="315" width="24" height="20"/></g>
+          <g class="hit deco deco-uova" id="hitUovo2" role="button" tabindex="0" aria-label="Un uovo nascosto dietro il cespuglio"><title>Un uovo!</title><rect x="345" y="311" width="24" height="20"/></g>
+          <g class="hit deco deco-uova" id="hitUovo3" role="button" tabindex="0" aria-label="Un uovo nascosto tra l'erba"><title>Un uovo!</title><rect x="58" y="340" width="26" height="22"/></g>
+          <g class="hit deco deco-uova" id="hitUovo4" role="button" tabindex="0" aria-label="Un uovo nascosto tra l'erba"><title>Un uovo!</title><rect x="418" y="342" width="26" height="22"/></g>
+          <g class="hit deco deco-uova" id="hitUovo5" role="button" tabindex="0" aria-label="Un uovo nel nido sull'albero"><title>Un uovo!</title><rect x="72" y="178" width="24" height="24"/></g>
+          <g class="hit deco deco-pasqua" id="hitChick" role="button" tabindex="0" aria-label="Il pulcino: fagli una carezza"><title>Il pulcino</title><rect x="164" y="356" width="48" height="26"/></g>
           <g class="hit deco deco-londrav" id="hitPopa" role="button" tabindex="0" aria-label="Popa che aspetta Popo: tocca per i cuoricini">
             <title>Popa</title><rect x="222" y="316" width="36" height="58"/>
           </g>
@@ -1695,6 +1799,8 @@
     <p class="weather" id="weather" hidden></p>
 
     <p class="weather" id="londraNow" hidden></p>
+
+    <p class="weather" id="uova" hidden></p>
 
     <p class="note" id="note"></p>
   </section>
@@ -1771,7 +1877,14 @@ const CONFIG = {
     halloween: { from: "10-01",    to: "11-02",    emoji: "🎃" },
     natale:    { from: "12-08",    to: "01-06",    emoji: "🎄" },
     carnevale: { from: "pasqua-54", to: "pasqua-47", emoji: "🎭" },   // una settimana fino al Martedì Grasso
-    pasqua:    { from: "pasqua-7",  to: "pasqua+1",  emoji: "🐣" },   // dalla Domenica delle Palme a Pasquetta
+    pasqua:    { from: "pasqua-7",  to: "pasqua+1",  emoji: "🐣",    // dalla Domenica delle Palme a Pasquetta
+                 message: "Il coniglietto è passato di qui: cercate le 5 uova nascoste! 🥚",
+                 dayMessages: { "-7": "Domenica delle Palme: la Pasqua si avvicina! 🌿 Cercate le 5 uova nascoste 🥚",   // giorni rispetto alla Pasqua
+                                "-1": "Domani è Pasqua! Il coniglietto è in giro… 🐰 Cercate le 5 uova nascoste 🥚",
+                                "0": "Buona Pasqua, Popi! 🐣 Avete trovato tutte le uova?",
+                                "1": "" } },
+    pasquetta: { from: "pasqua+1", to: "pasqua+1", emoji: "🧺",           // il picnic sul prato
+                 message: "Buona Pasquetta, Popi! 🧺 Oggi si fa il picnic!" },
     liberazione: { from: "04-23",   to: "04-25",    emoji: "🕊️" },   // 25 aprile, Festa della Liberazione
     lavoratori:  { from: "04-29",   to: "05-01",    emoji: "🛠️" },   // 1 maggio, Festa dei lavoratori
     regali:      { from: "12-24",   to: "12-25",    emoji: "🎁" },    // i due Popi che scartano i regali
@@ -2131,6 +2244,17 @@ function anniversariesToday(t) {
   });
 }
 
+// La frase di una festa per oggi: quelle legate alla Pasqua possono cambiare giorno per giorno (dayMessages).
+function holidayMessage(k, t) {
+  const h = CONFIG.holidays[k];
+  if (h.dayMessages && /^pasqua/.test(h.from)) {
+    const e = easterDate(t.y);
+    const off = Math.round((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(t.y, e.m - 1, e.d)) / 86400000);
+    if (Object.prototype.hasOwnProperty.call(h.dayMessages, off)) return h.dayMessages[off];
+  }
+  return h.message || "";
+}
+
 // Le feste attive oggi (CONFIG.holidays). Anteprima: ?festa=natale (o ?festa=nessuna).
 function activeHolidays(t) {
   const cur = t.m * 100 + t.d;
@@ -2322,12 +2446,13 @@ function initSeason() {
   const an = $("anniversary");
   // La frase sotto il titolo: i messaggi delle ricorrenze e quelli delle feste che ne hanno uno (CONFIG.holidays).
   const frasi = ricorrenze.map(a => a.message)
-    .concat(compleanni.length ? [] : feste.filter(k => CONFIG.holidays[k].message).map(k => CONFIG.holidays[k].message));
+    .concat(compleanni.length ? [] : feste.map(k => holidayMessage(k, today)).filter(Boolean));
   an.hidden = frasi.length === 0;
   if (frasi.length) an.textContent = frasi.join(" ");
 
   TRIP_STATE = undefined;
   updateTrip();
+  renderEggs();
 
   initScene(key);
   if (feste.indexOf("carnevale") >= 0 || compleanni.length) addConfetti();
@@ -2613,6 +2738,21 @@ function createSoundEngine(ctx) {
     });
   }
 
+  // Pio-pio del pulcino: due squillini acuti.
+  function peep(t) {
+    [0, 0.14].forEach(d => {
+      const o = ctx.createOscillator(); o.type = "sine";
+      o.frequency.setValueAtTime(2600, t + d);
+      o.frequency.exponentialRampToValueAtTime(3600, t + d + 0.07);
+      const g = gain(0, master);
+      o.connect(g);
+      g.gain.setValueAtTime(0, t + d);
+      g.gain.linearRampToValueAtTime(0.1, t + d + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + d + 0.11);
+      o.start(t + d); o.stop(t + d + 0.13);
+    });
+  }
+
   // L = { rain, wind, fire, crickets, birds } con valori 0–1.
   function setLevels(L, vol) {
     const now = ctx.currentTime, tc = 1.2;
@@ -2648,7 +2788,7 @@ function createSoundEngine(ctx) {
     }
   }
 
-  return { ctx: ctx, master: master, setLevels: setLevels, schedule: schedule, thunder: thunder, meow: meow, bells: bells, chime: chime, boom: boom };
+  return { ctx: ctx, master: master, setLevels: setLevels, schedule: schedule, thunder: thunder, meow: meow, bells: bells, chime: chime, peep: peep, boom: boom };
 }
 
 // Cosa far sentire adesso, in base a meteo, stagione e ora (valori 0–1).
@@ -2867,6 +3007,118 @@ function scheduleLove() {
     if (document.body.classList.contains("sanvalentino") && !document.hidden) popHearts(226 + Math.random() * 28, 318, 3, 8);
     scheduleLove();
   }, (6 + Math.random() * 5) * 1000);
+}
+
+/* ---------- Pasqua: uova nascoste, coniglietto, pulcino ---------- */
+const EGG_COLORS = [["#F29BB5", "#fff"], ["#9FD3F0", "#F6D45A"], ["#F6D45A", "#E5483C"], ["#C9A8EA", "#fff"], ["#8DD0A0", "#fff"], ["#F7B58A", "#fff"]];
+const EGG_POS = [[151, 326], [356, 322], [70, 350], [430, 352], [84, 190]];
+function snd(name) { try { if (AUDIO) AUDIO.engine[name](AUDIO.ctx.currentTime + 0.02); } catch (e) { /* il suono è un extra */ } }
+function eggStoreKey() { return "casapopi-uova-" + romeToday().y; }
+function eggsFound() {
+  try { const a = JSON.parse(localStorage.getItem(eggStoreKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return EGG_MEM; }
+}
+let EGG_MEM = [];
+function saveEggs(a) { EGG_MEM = a; try { localStorage.setItem(eggStoreKey(), JSON.stringify(a)); } catch (e) { /* senza memoria si ricomincia a ogni visita */ } }
+
+function renderEggs() {
+  const b = document.body, el = $("uova");
+  const on = b.classList.contains("pasqua") && !b.classList.contains("compleanno");
+  if (!on) { el.hidden = true; return; }
+  const f = eggsFound();
+  for (let i = 1; i <= EGG_POS.length; i++) {
+    const gone = f.indexOf(i) >= 0;
+    $("uovo" + i).style.display = gone ? "none" : "";
+    $("uovo" + i).classList.remove("uovo-trovato");
+    $("hitUovo" + i).style.display = gone ? "none" : "";
+  }
+  el.hidden = false;
+  const all = f.length >= EGG_POS.length;
+  el.classList.toggle("fatto", all);
+  el.textContent = all ? "🥚 Trovate tutte e " + EGG_POS.length + " le uova! 🐣 (tocca qui per rigiocare)"
+                       : "🥚 Uova trovate: " + f.length + "/" + EGG_POS.length + " — guarda tra cespugli, erba e rami";
+}
+
+function findEgg(i) {
+  const f = eggsFound();
+  if (f.indexOf(i) >= 0) return;
+  f.push(i);
+  saveEggs(f);
+  const g = $("uovo" + i), pos = EGG_POS[i - 1];
+  g.classList.add("uovo-trovato");
+  $("hitUovo" + i).style.display = "none";
+  popHearts(pos[0] - 6, pos[1] - 4, 3, 6);
+  snd("chime");
+  const all = f.length >= EGG_POS.length;
+  setTimeout(() => { g.style.display = "none"; renderEggs(); }, 700);
+  $("uova").textContent = all ? "🥚 Trovate tutte e " + EGG_POS.length + " le uova! 🐣" : "🥚 Uova trovate: " + f.length + "/" + EGG_POS.length;
+  if (all) {
+    addConfetti();
+    setTimeout(() => snd("chime"), 500);
+    setTimeout(() => snd("chime"), 1100);
+    setTimeout(() => bunnyRun(), 1200);
+  }
+}
+
+function bunnySvg() {
+  return '<ellipse cx="0" cy="-8.5" rx="10.5" ry="7" fill="#F7EFE6"/><circle cx="-10.5" cy="-9" r="3.6" fill="#fff"/>' +
+    '<ellipse cx="-5" cy="-3" rx="5.4" ry="3.2" fill="#EADFD2"/>' +
+    '<ellipse cx="9.5" cy="-27" rx="2.3" ry="6.6" fill="#F7EFE6" transform="rotate(-9 9.5 -27)"/><ellipse cx="9.5" cy="-27" rx="1" ry="4.6" fill="#F4B6C2" transform="rotate(-9 9.5 -27)"/>' +
+    '<ellipse cx="14.6" cy="-26.6" rx="2.3" ry="6.6" fill="#F7EFE6" transform="rotate(11 14.6 -26.6)"/><ellipse cx="14.6" cy="-26.6" rx="1" ry="4.6" fill="#F4B6C2" transform="rotate(11 14.6 -26.6)"/>' +
+    '<circle cx="10.5" cy="-15" r="5.8" fill="#F7EFE6"/><circle cx="12.8" cy="-16.3" r="1.1" fill="#3A2E2A"/><circle cx="15.6" cy="-13.7" r="1.2" fill="#E98AA0"/>' +
+    '<circle cx="8" cy="-12.6" r="1.6" fill="#F4B6C2" opacity=".7"/>' +
+    '<ellipse cx="6" cy="-1.6" rx="3.2" ry="1.8" fill="#EADFD2"/>';
+}
+
+// Il coniglietto attraversa il prato saltellando, lascia un uovo e, se lo tocchi, salta e fa cuoricini.
+function bunnyRun() {
+  const b = document.body;
+  if (reduceMotion || !b.classList.contains("pasqua") || b.classList.contains("compleanno")) return;
+  const hits = $("hits");
+  if (hits.querySelector(".bunny-run")) return;
+  const rev = Math.random() < 0.5;
+  const run = document.createElementNS(SVGNS, "g");
+  run.setAttribute("class", "bunny-run" + (rev ? " rev" : ""));
+  run.innerHTML = '<g transform="translate(0 388) scale(' + (rev ? -1.3 : 1.3) + ' 1.3)"><g class="bunny-hop"><g class="bunny-jump-wrap">' + bunnySvg() + '</g></g></g>';
+  run.setAttribute("role", "button");
+  run.setAttribute("aria-label", "Il coniglietto pasquale: tocca per salutarlo");
+  run.addEventListener("animationend", e => { if (e.target === run) run.remove(); });
+  run.addEventListener("click", () => {
+    const svg = document.querySelector(".door-svg"), r = run.getBoundingClientRect();
+    const jump = run.querySelector(".bunny-jump-wrap");
+    jump.classList.remove("bunny-jump"); void jump.getBoundingClientRect(); jump.classList.add("bunny-jump");
+    try {
+      const pt = svg.createSVGPoint(); pt.x = r.left + r.width / 2; pt.y = r.top;
+      const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      popHearts(q.x - 8, q.y + 6, 4, 6);
+    } catch (e) { popHearts(240, 350, 4, 6); }
+    snd("peep");
+  });
+  hits.appendChild(run);
+  // a un terzo del percorso lascia cadere un uovo sul prato
+  setTimeout(() => {
+    if (!run.isConnected) return;
+    const x = rev ? 520 - 560 * 0.3 : -40 + 560 * 0.3;
+    const c = EGG_COLORS[Math.floor(Math.random() * EGG_COLORS.length)];
+    const e = document.createElementNS(SVGNS, "g");
+    e.setAttribute("class", "egg-drop");
+    e.setAttribute("transform", "translate(" + x.toFixed(0) + " " + (378 + Math.random() * 6).toFixed(0) + ")");
+    e.innerHTML = '<ellipse rx="4.6" ry="5.8" fill="' + c[0] + '"/><path d="M-4.4 -1Q0 1.6 4.4 -1M-3.8 2.6Q0 5 3.8 2.6" stroke="' + c[1] + '" stroke-width="1.2" fill="none"/>';
+    e.addEventListener("animationend", () => e.remove());
+    $("lit").appendChild(e);
+  }, 13000 * 0.3);
+}
+function scheduleBunny(first) {
+  setTimeout(() => {
+    if (!document.hidden) bunnyRun();
+    scheduleBunny(false);
+  }, first ? 4000 + Math.random() * 3000 : (30 + Math.random() * 30) * 1000);
+}
+
+function chickTap() {
+  const h = $("chickHop");
+  h.classList.remove("chick-hop"); void h.getBoundingClientRect(); h.classList.add("chick-hop");
+  popHearts(182 + Math.random() * 20, 360, 2, 8);
+  snd("peep");
 }
 
 /* ---------- Weekend a Londra ---------- */
@@ -3143,6 +3395,12 @@ function initCreatures() {
     if (document.body.classList.contains("capodanno")) launchFirework(60 + Math.random() * 360, 50 + Math.random() * 100, true);
   });
   activate($("hitPopa"), () => popHearts(238, 326, 4, 10));
+  for (let i = 1; i <= EGG_POS.length; i++) activate($("hitUovo" + i), () => findEgg(i));
+  activate($("hitChick"), chickTap);
+  $("uova").addEventListener("click", () => {
+    if (eggsFound().length >= EGG_POS.length) { saveEggs([]); renderEggs(); }
+  });
+  scheduleBunny(true);
   activate($("hitSky"), skyTap);
   updateCreatures();
 }
