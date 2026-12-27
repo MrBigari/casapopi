@@ -425,7 +425,8 @@
 
   /* Weekend a Londra: londra = decorazioni generali; -prima = valigia; -via = Popa sola; -coppia = i due Popi insieme */
   .deco-londra, .deco-londrap, .deco-londrav, .deco-londrac { display: none; }
-  .deco-pasquetta, .deco-uova { display: none; }
+  .deco-pasquetta, .deco-uova, .deco-traguardo { display: none; }
+  body.traguardo .deco-traguardo { display: block; }
   body.pasquetta .deco-pasquetta { display: block; }
   body.pasqua .deco-uova { display: block; }
   body.londra .deco-londra { display: block; }
@@ -524,6 +525,14 @@
   .uovo-trovato { animation: uovopop .7s ease-out forwards; pointer-events: none; }
   @keyframes uovopop { 0% { opacity: 1; transform: translateY(0) scale(1); } 40% { opacity: 1; transform: translateY(-16px) scale(1.5); } 100% { opacity: 0; transform: translateY(-26px) scale(.4); } }
   #uova.fatto { font-weight: 700; }
+
+  /* Traguardi del countdown: palloncini legati alla porta, con i giorni che mancano */
+  .balloons-sway { animation: balloonsway 4.6s ease-in-out infinite; }
+  .balloons-sway .b2 { animation: balloonbob 3.4s ease-in-out infinite; }
+  @keyframes balloonsway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes balloonbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  .balloons-tap { animation: balloonjump .7s ease-out; }
+  @keyframes balloonjump { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
   @keyframes steamup { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-4px); } }
 
   .santa { animation: santafly 11s linear forwards; }
@@ -578,7 +587,7 @@
   body.compleanno .deco-compleanno { display: block; }
   body.compleanno .deco-halloween, body.compleanno .deco-natale, body.compleanno .deco-carnevale,
   body.compleanno .deco-pasqua, body.compleanno .deco-liberazione, body.compleanno .deco-lavoratori,
-  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra, body.compleanno .deco-pasquetta, body.compleanno .deco-uova,
+  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra, body.compleanno .deco-pasquetta, body.compleanno .deco-uova, body.compleanno .deco-traguardo,
   body.compleanno .deco.pumpkins { display: none; }
 
   .birthday {
@@ -914,7 +923,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .door-leaf, .spill { transition: none; }
-    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .steam, .chick-walk, .chick-head, .uovo-twinkle, .flag, .flame { animation: none; }
+    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .steam, .chick-walk, .chick-head, .uovo-twinkle, .balloons-sway, .balloons-sway .b2, .flag, .flame { animation: none; }
     .smoke { opacity: 0.55; }
     .drop, .flake { animation: none; transform: translate(var(--x), var(--y)); }
     .tree { animation: none; transform: rotate(var(--lean, 0deg)); }
@@ -1677,7 +1686,18 @@
             <g transform="translate(353.0 223.0)"><ellipse rx="3.1" ry="4" fill="#F7B58A"/><path d="M-3 -.6Q0 1 3 -.6" stroke="#fff" stroke-width=".8" fill="none"/></g>
           </g>
 
-<!-- RICORRENZA: i due Popi, davanti alla porta -->
+          <!-- TRAGUARDO: palloncini legati alla porta, quello grande porta il numero dei giorni che mancano -->
+          <g class="deco deco-traguardo">
+            <g transform="translate(190 353) scale(1.25)"><g id="balloonsTap"><g class="balloons-sway">
+              <circle cx="0" cy="0" r="1.6" fill="#5A4A3A"/>
+              <path d="M-22 -24Q-6.6 -19.0 0 0" fill="none" stroke="#8A8378" stroke-width=".7"/><g><ellipse cx="-22" cy="-38" rx="9" ry="11" fill="#E5483C"/><ellipse cx="-25.1" cy="-42.4" rx="2.0" ry="3.5" fill="#fff" opacity=".4"/><path d="M-24 -23.8L-22 -27L-20 -23.8Z" fill="#E5483C"/></g>
+              <path d="M22 -22Q6.6 -18.0 0 0" fill="none" stroke="#8A8378" stroke-width=".7"/><g><ellipse cx="22" cy="-36" rx="9" ry="11" fill="#6FA8DC"/><ellipse cx="18.9" cy="-40.4" rx="2.0" ry="3.5" fill="#fff" opacity=".4"/><path d="M20 -21.8L22 -25L24 -21.8Z" fill="#6FA8DC"/></g>
+              <path d="M0 -35Q0.0 -27.0 0 0" fill="none" stroke="#8A8378" stroke-width=".7"/><g class="b2"><ellipse cx="0" cy="-54" rx="14" ry="16" fill="#F6D45A"/><ellipse cx="-4.9" cy="-60.4" rx="3.1" ry="5.1" fill="#fff" opacity=".4"/><path d="M-2 -34.8L0 -38L2 -34.8Z" fill="#F6D45A"/></g>
+              <text id="tgNum" x="0" y="-49" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui,sans-serif" fill="#3A2E2A"></text>
+            </g></g></g>
+          </g>
+
+          <!-- RICORRENZA: i due Popi, davanti alla porta -->
           <g>
                   <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta">
             <ellipse cx="240" cy="372.4" rx="26" ry="2.6" fill="#000" opacity=".13"/>
@@ -1761,6 +1781,7 @@
           <g class="hit deco deco-uova" id="hitUovo3" role="button" tabindex="0" aria-label="Un uovo nascosto tra l'erba"><title>Un uovo!</title><rect x="58" y="340" width="26" height="22"/></g>
           <g class="hit deco deco-uova" id="hitUovo4" role="button" tabindex="0" aria-label="Un uovo nascosto tra l'erba"><title>Un uovo!</title><rect x="418" y="342" width="26" height="22"/></g>
           <g class="hit deco deco-uova" id="hitUovo5" role="button" tabindex="0" aria-label="Un uovo nel nido sull'albero"><title>Un uovo!</title><rect x="72" y="178" width="24" height="24"/></g>
+          <g class="hit deco deco-traguardo" id="hitBalloons" role="button" tabindex="0" aria-label="I palloncini: tocca per farli saltare"><title>Palloncini</title><rect x="158" y="272" width="52" height="82"/></g>
           <g class="hit deco deco-pasqua" id="hitChick" role="button" tabindex="0" aria-label="Il pulcino: fagli una carezza"><title>Il pulcino</title><rect x="164" y="356" width="48" height="26"/></g>
           <g class="hit deco deco-londrav" id="hitPopa" role="button" tabindex="0" aria-label="Popa che aspetta Popo: tocca per i cuoricini">
             <title>Popa</title><rect x="222" y="316" width="36" height="58"/>
@@ -1914,6 +1935,20 @@ const CONFIG = {
     { title: "Ultime pulizie", date: "2027-03-20", label: "metà marzo" },
     { title: "Prima notte", date: "target" }   // "target" = la data del countdown
   ],
+
+  // Traguardi: nei giorni in cui mancano esattamente questi giorni all'arrivo compaiono i palloncini col numero.
+  // Anteprima: ?traguardo=30 (o ?data=2027-03-02).
+  milestones: [100, 50, 40, 30, 21, 14, 7, 1],
+  milestoneMessages: {
+    100: "Mancano 100 giorni a casa nostra! 🎈",
+    50:  "Mancano 50 giorni: siamo a metà strada! 🎈",
+    40:  "Mancano 40 giorni, la casa ci aspetta! 🎈",
+    30:  "Un mese esatto: mancano 30 giorni! 🥳",
+    21:  "Tre settimane: mancano 21 giorni! 🎈",
+    14:  "Due settimane: mancano 14 giorni! 🧳",
+    7:   "Manca una settimana: 7 giorni e siamo a casa! 🏠💕",
+    1:   "Domani si va a vivere insieme! 🏠💕🥳"
+  },
 
   // Il weekend di Popo a Londra: orari in ora di Roma (AAAA-MM-GGTHH:MM).
   // Prima del decollo i Popi sono insieme (con la valigia), poi Popa aspetta da sola e l'aereo
@@ -2255,6 +2290,16 @@ function holidayMessage(k, t) {
   return h.message || "";
 }
 
+// Se oggi è un traguardo del countdown restituisce i giorni che mancano (altrimenti null). Anteprima: ?traguardo=30
+function milestoneToday(t) {
+  const forced = new URLSearchParams(location.search).get("traguardo");
+  if (forced && /^\d+$/.test(forced)) return Number(forced);
+  const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(CONFIG.target);
+  if (!m) return null;
+  const left = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(t.y, t.m - 1, t.d)) / 86400000);
+  return (CONFIG.milestones || []).indexOf(left) >= 0 ? left : null;
+}
+
 // Le feste attive oggi (CONFIG.holidays). Anteprima: ?festa=natale (o ?festa=nessuna).
 function activeHolidays(t) {
   const cur = t.m * 100 + t.d;
@@ -2447,6 +2492,15 @@ function initSeason() {
   // La frase sotto il titolo: i messaggi delle ricorrenze e quelli delle feste che ne hanno uno (CONFIG.holidays).
   const frasi = ricorrenze.map(a => a.message)
     .concat(compleanni.length ? [] : feste.map(k => holidayMessage(k, today)).filter(Boolean));
+  // Traguardo del countdown: palloncini col numero dei giorni e una frase in più.
+  const giorni = milestoneToday(today);
+  const traguardo = giorni !== null && !compleanni.length;
+  document.body.classList.toggle("traguardo", traguardo);
+  if (traguardo) {
+    $("tgNum").textContent = String(giorni);
+    $("tgNum").setAttribute("font-size", giorni >= 100 ? "10.5" : "14");
+    frasi.push((CONFIG.milestoneMessages && CONFIG.milestoneMessages[giorni]) || ("Mancano " + giorni + " giorni! 🎈"));
+  }
   an.hidden = frasi.length === 0;
   if (frasi.length) an.textContent = frasi.join(" ");
 
@@ -2455,7 +2509,7 @@ function initSeason() {
   renderEggs();
 
   initScene(key);
-  if (feste.indexOf("carnevale") >= 0 || compleanni.length) addConfetti();
+  if (feste.indexOf("carnevale") >= 0 || compleanni.length || traguardo) addConfetti();
   if (feste.indexOf("sanvalentino") >= 0 && !compleanni.length) addHearts();
   $("who").textContent = CONFIG.names + " · " + s.emoji + " " + s.label +
     feste.filter(k => CONFIG.holidays[k].emoji).map(k => " " + CONFIG.holidays[k].emoji).join("") + (compleanni.length ? " 🎂" : "") + (ricorrenze.length ? " 💕" : "");
@@ -3397,6 +3451,12 @@ function initCreatures() {
   activate($("hitPopa"), () => popHearts(238, 326, 4, 10));
   for (let i = 1; i <= EGG_POS.length; i++) activate($("hitUovo" + i), () => findEgg(i));
   activate($("hitChick"), chickTap);
+  activate($("hitBalloons"), () => {
+    const t = $("balloonsTap");
+    t.classList.remove("balloons-tap"); void t.getBoundingClientRect(); t.classList.add("balloons-tap");
+    popHearts(186, 300, 4, 7);
+    snd("chime");
+  });
   $("uova").addEventListener("click", () => {
     if (eggsFound().length >= EGG_POS.length) { saveEggs([]); renderEggs(); }
   });
