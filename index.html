@@ -422,6 +422,13 @@
 
   /* Befana (5-6 gennaio) e San Valentino (13-14 febbraio) */
   .deco-befana, .deco-sanvalentino { display: none; }
+
+  /* Weekend a Londra: londra = decorazioni generali; -prima = valigia; -via = Popa sola; -coppia = i due Popi insieme */
+  .deco-londra, .deco-londrap, .deco-londrav, .deco-londrac { display: none; }
+  body.londra .deco-londra { display: block; }
+  body.londra-prima .deco-londrap { display: block; }
+  body.londra-via .deco-londrav { display: block; }
+  body.londra-coppia .deco-londrac { display: block; }
   body.befana .deco-befana { display: block; }
   body.sanvalentino .deco-sanvalentino { display: block; }
 
@@ -463,6 +470,28 @@
   @keyframes sockswing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
   .hb { transform-box: fill-box; transform-origin: center; animation: hbeat 1.3s ease-in-out infinite alternate; }
   @keyframes hbeat { from { transform: scale(.82); } to { transform: scale(1.14); } }
+
+  /* Aereo: all'andata (verso sinistra, Londra) sale, al ritorno (verso destra) scende */
+  .plane-out  { animation: planeout 15s linear forwards; }
+  .plane-back { animation: planeback 15s linear forwards; }
+  @keyframes planeout {
+    0%   { transform: translate(560px, 112px) rotate(7deg); }
+    30%  { transform: translate(400px, 68px) rotate(7deg); }
+    45%  { transform: translate(330px, 50px) rotate(6deg); }
+    60%  { transform: translate(240px, 44px) rotate(5deg); }
+    80%  { transform: translate(60px, 34px) rotate(5deg); }
+    100% { transform: translate(-190px, 24px) rotate(6deg); }
+  }
+  @keyframes planeback {
+    0%   { transform: translate(-190px, 24px) rotate(4deg); }
+    20%  { transform: translate(60px, 34px) rotate(4deg); }
+    40%  { transform: translate(240px, 44px) rotate(5deg); }
+    55%  { transform: translate(330px, 50px) rotate(6deg); }
+    70%  { transform: translate(400px, 68px) rotate(7deg); }
+    100% { transform: translate(560px, 112px) rotate(8deg); }
+  }
+  .steam { animation: steamup 2.6s ease-in-out infinite; }
+  @keyframes steamup { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-4px); } }
 
   .santa { animation: santafly 11s linear forwards; }
   @keyframes santafly {
@@ -516,7 +545,7 @@
   body.compleanno .deco-compleanno { display: block; }
   body.compleanno .deco-halloween, body.compleanno .deco-natale, body.compleanno .deco-carnevale,
   body.compleanno .deco-pasqua, body.compleanno .deco-liberazione, body.compleanno .deco-lavoratori,
-  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino,
+  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra,
   body.compleanno .deco.pumpkins { display: none; }
 
   .birthday {
@@ -852,7 +881,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .door-leaf, .spill { transition: none; }
-    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .flag, .flame { animation: none; }
+    .fall, .fall.rise, .fall svg, .smoke, .bat, .star, .bulb, .tstar, .tree-spark, .sock, .hb, .steam, .flag, .flame { animation: none; }
     .smoke { opacity: 0.55; }
     .drop, .flake { animation: none; transform: translate(var(--x), var(--y)); }
     .tree { animation: none; transform: rotate(var(--lean, 0deg)); }
@@ -872,6 +901,14 @@
     <div class="scene">
     <svg class="door-svg" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="La nostra casetta">
       <defs>
+        <clipPath id="ujclip"><rect width="60" height="40"/></clipPath>
+        <g id="ujack" clip-path="url(#ujclip)">
+          <rect width="60" height="40" fill="#1F3A93"/>
+          <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="9"/>
+          <path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3.2"/>
+          <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="14"/>
+          <path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/>
+        </g>
         <path id="hrt" d="M0 4C-4.6 .8 -5.6 -1.3 -5.6 -2.9C-5.6 -5 -3.7 -6 -2.1 -6C-1 -6 0 -5.3 0 -4.5C0 -5.3 1 -6 2.1 -6C3.7 -6 5.6 -5 5.6 -2.9C5.6 -1.3 4.6 .8 0 4Z"/>
         <clipPath id="sceneClip"><rect width="480" height="400" rx="28"/></clipPath>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1014,6 +1051,25 @@
           <path d="M288 337L299 335L303 352L286 353Z" fill="#C9A24A"/>
           <path d="M290 339L289 352M294 338L294.5 352M298 337L299 351" stroke="#8A6C3A" stroke-width=".8"/>
           <path d="M287 337H300" stroke="#6B4B3A" stroke-width="2"/>
+        </g>
+
+        <!-- LONDRA (29-31 gennaio): autobus a due piani e cabina telefonica sul prato -->
+        <g class="deco deco-londra">
+          <ellipse cx="413" cy="353" rx="36" ry="3" fill="#000" opacity=".13"/>
+          <rect x="381" y="326" width="64" height="25" rx="3" fill="#C8102E"/>
+          <rect x="383" y="309" width="60" height="19" rx="3" fill="#C8102E"/>
+          <path d="M381 330H445" stroke="#8E0B1F" stroke-width="1.2"/>
+          <g fill="#FFE9A8"><rect x="387" y="312" width="9" height="9" rx="1"/><rect x="399" y="312" width="9" height="9" rx="1"/><rect x="411" y="312" width="9" height="9" rx="1"/><rect x="423" y="312" width="9" height="9" rx="1"/><rect x="435" y="312" width="6" height="9" rx="1"/>
+          <rect x="385" y="333" width="9" height="9" rx="1"/><rect x="397" y="333" width="9" height="9" rx="1"/><rect x="409" y="333" width="9" height="9" rx="1"/><rect x="421" y="333" width="9" height="9" rx="1"/></g>
+          <rect x="433" y="333" width="9" height="16" rx="1" fill="#9CC8E0"/>
+          <rect x="385" y="323" width="22" height="4.4" rx="1" fill="#FBF6EA"/><path d="M388 325h16" stroke="#8E0B1F" stroke-width="1"/>
+          <circle cx="395" cy="351" r="5.4" fill="#2A2530"/><circle cx="395" cy="351" r="2" fill="#9AA3AB"/>
+          <circle cx="431" cy="351" r="5.4" fill="#2A2530"/><circle cx="431" cy="351" r="2" fill="#9AA3AB"/>
+          <rect x="450" y="322" width="15" height="30" rx="1.2" fill="#C8102E"/>
+          <path d="M450 322Q457.5 314 465 322Z" fill="#C8102E"/><path d="M450 322H465" stroke="#8E0B1F" stroke-width="1"/>
+          <rect x="452.5" y="325" width="10" height="21" rx=".8" fill="#FFE9A8"/>
+          <path d="M457.5 325V346M452.5 332H462.5M452.5 339H462.5" stroke="#C8102E" stroke-width="1"/>
+          <circle cx="457.5" cy="320" r="1.4" fill="#FBF6EA"/>
         </g>
 
         <!-- foglie cadute / fiori sul prato (disegnati da JavaScript) -->
@@ -1461,9 +1517,71 @@
           </g>
           </g>
 
+          <!-- LONDRA (29-31 gennaio): festone di bandierine, valigia di Popo, Popa che aspetta con il fumetto -->
+          <g class="deco deco-londra">
+            <path d="M118 214Q138 226 158 214Q178 226 198 214Q218 226 238 214Q258 226 278 214Q298 226 318 214Q338 226 358 214" fill="none" stroke="#5A4A3A" stroke-width="1"/>
+            <use href="#ujack" transform="translate(117.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(127.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(137.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(147.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(157.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(167.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(177.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(187.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(197.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(207.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(217.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(227.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(237.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(247.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(257.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(267.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(277.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(287.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(297.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(307.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(317.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(327.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(337.5 218.5) scale(.183)"/>
+            <use href="#ujack" transform="translate(347.5 218.5) scale(.183)"/>
+          </g>
+          <g class="deco deco-londrap">
+            <ellipse cx="206" cy="372.4" rx="9" ry="2" fill="#000" opacity=".13"/>
+            <g transform="translate(206 372)"><path d="M-2.6 -15V-18H2.6V-15" fill="none" stroke="#5A3A2C" stroke-width="1.4"/><rect x="-6.5" y="-15" width="13" height="15" rx="1.8" fill="#8A5A3A"/><path d="M-6.5 -10H6.5M-6.5 -5H6.5" stroke="#5A3A2C" stroke-width=".9"/><use href="#ujack" transform="translate(-4.2 -13.6) scale(.14)"/></g>
+          </g>
+          <g class="deco deco-londrav">
+            <ellipse cx="240" cy="372.4" rx="14" ry="2.4" fill="#000" opacity=".13"/>
+            <g transform="translate(240 372) scale(.92)">
+              <rect x="-4.6" y="-14" width="3.7" height="11" fill="#3A4A63"/><rect x="0.9" y="-14" width="3.7" height="11" fill="#3A4A63"/>
+              <rect x="-6" y="-4" width="5.8" height="4" rx="1.3" fill="#5A3A2C"/><rect x="0.2" y="-4" width="5.8" height="4" rx="1.3" fill="#5A3A2C"/>
+              <path d="M-8 -38Q-8 -41 -4.5 -41H4.5Q8 -41 8 -38L11 -13H-11Z" fill="#D1495B"/>
+              <rect x="-8.6" y="-28" width="17.2" height="2.4" fill="#8E2B3B"/><path d="M-11 -14.4H11" stroke="#B93A4C" stroke-width="1.2"/>
+              <path d="M-7 -38L-9.6 -25" stroke="#D1495B" stroke-width="4.4" stroke-linecap="round"/><circle cx="-9.9" cy="-23.4" r="2.2" fill="#F2C9A0"/>
+              <path d="M-6.6 -37L-14 -26" stroke="#D1495B" stroke-width="4.4" stroke-linecap="round"/><circle cx="-15.2" cy="-24.4" r="2.4" fill="#F2C9A0"/>
+              <ellipse cx="0" cy="-45.5" rx="7.6" ry="7.8" fill="#6B3E26"/><rect x="-8" y="-46" width="3.4" height="11" rx="1.7" fill="#6B3E26"/><rect x="4.6" y="-46" width="3.4" height="11" rx="1.7" fill="#6B3E26"/>
+              <ellipse cx="0" cy="-40" rx="8" ry="3.1" fill="#F6E9D0"/><rect x="-7.2" y="-40" width="4" height="11" rx="1.6" fill="#F6E9D0"/><path d="M-7.2 -35H-3.2M-7.2 -32H-3.2" stroke="#D1495B" stroke-width="1"/>
+              <circle cx="0" cy="-47" r="6.2" fill="#F2C9A0"/><circle cx="-2.2" cy="-46.6" r=".8" fill="#3A2E2A"/><circle cx="2.2" cy="-46.6" r=".8" fill="#3A2E2A"/><circle cx="-3.9" cy="-44.4" r="1.3" fill="#F29BB5" opacity=".6"/><circle cx="3.9" cy="-44.4" r="1.3" fill="#F29BB5" opacity=".6"/><path d="M-1.6 -43.5Q0 -42.3 1.6 -43.5" fill="none" stroke="#3A2E2A" stroke-width=".7" stroke-linecap="round"/>
+              <path d="M-6.2 -49Q-3 -52 0 -50.6Q3 -52 6.2 -49Q3 -50.6 0 -49.6Q-3 -50.6 -6.2 -49Z" fill="#6B3E26"/>
+              <path d="M-6.8 -49.6Q-6.8 -57 0 -57Q6.8 -57 6.8 -49.6Z" fill="#9FD3F0"/><rect x="-7.1" y="-51" width="14.2" height="3.4" rx="1.5" fill="#E8F3FA"/><circle cx="0" cy="-58" r="2.5" fill="#FFFFFF"/>
+            
+              <rect x="-22.4" y="-28.6" width="5.6" height="5.6" rx="1.1" fill="#F6E9D0" stroke="#8A5A3A" stroke-width=".7"/>
+              <path d="M-16.8 -27.3q2.4 0 2.4 1.8t-2.4 1.8" fill="none" stroke="#8A5A3A" stroke-width=".8"/>
+              <path class="steam" d="M-21 -30.4q-1.5-1.6 0-3.2t0-3M-18.2 -30.4q-1.5-1.6 0-3.2" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round"/>
+            </g>
+            <circle cx="252.5" cy="321" r="2.1" fill="#fff" opacity=".92"/><circle cx="259" cy="313" r="3.2" fill="#fff" opacity=".92"/>
+            <g transform="translate(283 297)">
+              <circle r="20" fill="#fff" opacity=".93"/>
+              <rect x="-3.4" y="-2" width="6.8" height="17" fill="#B79F6E"/><rect x="-4.4" y="-9" width="8.8" height="8" fill="#C9B07A"/>
+              <circle cx="0" cy="-5" r="2.8" fill="#FFF7DA" stroke="#6B5A3A" stroke-width=".7"/><path d="M0 -5V-6.9M0 -5L1.4 -4.2" stroke="#3A2E2A" stroke-width=".7"/>
+              <path d="M-4.4 -9L0 -18L4.4 -9Z" fill="#5A6B5A"/><path d="M-3.4 3H3.4M-3.4 8H3.4" stroke="#8A7648" stroke-width=".7"/>
+              <use href="#hrt" transform="translate(11 -11) scale(.9)" fill="#E5483C"/>
+              <g transform="translate(-12 6)"><use href="#ujack" transform="scale(.2)"/></g>
+            </g>
+          </g>
+
           <!-- RICORRENZA: i due Popi, davanti alla porta -->
           <g>
-                  <g class="deco deco-anniversario deco-sanvalentino">
+                  <g class="deco deco-anniversario deco-sanvalentino deco-londrac">
             <ellipse cx="240" cy="372.4" rx="26" ry="2.6" fill="#000" opacity=".13"/>
             <g transform="translate(224 372) scale(.92)">
               <rect x="-5" y="-14" width="4.2" height="12" fill="#2E4057"/><rect x="0.8" y="-14" width="4.2" height="12" fill="#2E4057"/>
@@ -1493,7 +1611,7 @@
           </g>
 
           <!-- RICORRENZA: cuoricino sopra i due Popi -->
-          <g class="deco deco-anniversario deco-sanvalentino">
+          <g class="deco deco-anniversario deco-sanvalentino deco-londrac">
             <g transform="translate(240 310)"><path class="love" d="M0 3C-5 -.6 -6.4 -3 -6.4 -5C-6.4 -7.6 -4 -9 -2 -9C-.7 -9 0 -8 0 -7.3C0 -8 .7 -9 2 -9C4 -9 6.4 -7.6 6.4 -5C6.4 -3 5 -.6 0 3Z" fill="#E5483C"/></g>
           </g>
 
@@ -1537,8 +1655,11 @@
           <g class="hit deco deco-natale" id="hitTree" role="button" tabindex="0" aria-label="L'albero di Natale: tocca per far brillare le luci">
             <title>L'albero</title><rect x="343" y="205" width="110" height="152"/>
           </g>
-          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
+          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino deco-londrac" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
             <title>I Popi</title><rect x="210" y="314" width="60" height="60"/>
+          </g>
+          <g class="hit deco deco-londrav" id="hitPopa" role="button" tabindex="0" aria-label="Popa che aspetta Popo: tocca per i cuoricini">
+            <title>Popa</title><rect x="222" y="316" width="36" height="58"/>
           </g>
         </g>
       </g>
@@ -1572,6 +1693,8 @@
     <p class="when" id="when"></p>
 
     <p class="weather" id="weather" hidden></p>
+
+    <p class="weather" id="londraNow" hidden></p>
 
     <p class="note" id="note"></p>
   </section>
@@ -1657,7 +1780,8 @@ const CONFIG = {
     befana:      { from: "01-05",   to: "01-06",    emoji: "🧹",         // calze alle finestre, la Befana passa sulla scopa
                    message: "La Befana vien di notte… e stavolta si ferma anche da voi! 🧹" },
     sanvalentino: { from: "02-13",  to: "02-14",    emoji: "💘",         // festone di cuori, cuore sulla porta, i Popi fuori
-                   message: "Buon San Valentino, Popi! 💘" }
+                   message: "Buon San Valentino, Popi! 💘" },
+    londra:      { from: "01-29",   to: "01-31",    emoji: "✈️", year: 2027 }   // il weekend di Popo a Londra: vedi "trip" qui sotto
   },
 
   // La frase in fondo. Lasciala vuota ("") finché non l'avete scelta: in quel caso non viene mostrata.
@@ -1677,6 +1801,20 @@ const CONFIG = {
     { title: "Ultime pulizie", date: "2027-03-20", label: "metà marzo" },
     { title: "Prima notte", date: "target" }   // "target" = la data del countdown
   ],
+
+  // Il weekend di Popo a Londra: orari in ora di Roma (AAAA-MM-GGTHH:MM).
+  // Prima del decollo i Popi sono insieme (con la valigia), poi Popa aspetta da sola e l'aereo
+  // attraversa il cielo; dopo l'atterraggio sono di nuovo insieme.
+  trip: {
+    from: "2027-01-29T19:30",   // decollo da Ciampino
+    to:   "2027-01-31T20:00",   // atterraggio a Ciampino
+    city: "Londra", lat: 51.5074, lon: -0.1278, tz: "Europe/London",
+    messages: {
+      prima: "Stasera alle 19:30 Popo vola a Londra con gli amici ✈️",
+      via:   "Popo è a Londra con gli amici. Popa lo aspetta a casa 💕",
+      dopo:  "Bentornato Popo! 🏠💕"
+    }
+  },
 
   // Le cose per la casa. have: true = già comprato (a colori). Con soon: "fine febbraio"
   // invece resta un segnaposto tratteggiato "in arrivo": quando lo comprate, sostituite
@@ -2000,6 +2138,7 @@ function activeHolidays(t) {
   return Object.keys(CONFIG.holidays).filter(k => {
     if (forced) return forced === k;
     const h = CONFIG.holidays[k], from = holidayKey(h.from, t.y), to = holidayKey(h.to, t.y);
+    if (h.year && h.year !== t.y) return false;   // festa di un anno solo (es. il viaggio)
     return from <= to ? (cur >= from && cur <= to) : (cur >= from || cur <= to);
   });
 }
@@ -2186,6 +2325,9 @@ function initSeason() {
     .concat(compleanni.length ? [] : feste.filter(k => CONFIG.holidays[k].message).map(k => CONFIG.holidays[k].message));
   an.hidden = frasi.length === 0;
   if (frasi.length) an.textContent = frasi.join(" ");
+
+  TRIP_STATE = undefined;
+  updateTrip();
 
   initScene(key);
   if (feste.indexOf("carnevale") >= 0 || compleanni.length) addConfetti();
@@ -2727,6 +2869,129 @@ function scheduleLove() {
   }, (6 + Math.random() * 5) * 1000);
 }
 
+/* ---------- Weekend a Londra ---------- */
+// "Adesso" a Roma, con le anteprime ?data=... e ?ora=... applicate.
+function simNow() {
+  const r = romeToday();
+  let min = r.min;
+  const ora = new URLSearchParams(location.search).get("ora");
+  if (ora && /^\d{1,2}:\d{2}$/.test(ora)) { const hm = ora.split(":").map(Number); min = hm[0] * 60 + hm[1]; }
+  return { y: r.y, m: r.m, d: r.d, min: min };
+}
+function wallMinutes(o) { return Date.UTC(o.y, o.m - 1, o.d) / 60000 + o.min; }
+function parseWall(str) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(str);
+  return Date.UTC(+m[1], +m[2] - 1, +m[3]) / 60000 + (m[4] ? +m[4] * 60 + +m[5] : 0);
+}
+// "prima" del decollo, "via" (Popo a Londra), "dopo" l'atterraggio. Anteprima: ?viaggio=prima|via|dopo
+function tripState() {
+  const T = CONFIG.trip;
+  if (!T) return null;
+  const forced = new URLSearchParams(location.search).get("viaggio");
+  if (forced === "prima" || forced === "via" || forced === "dopo") return forced;
+  const v = wallMinutes(simNow());
+  return v < parseWall(T.from) ? "prima" : v < parseWall(T.to) ? "via" : "dopo";
+}
+
+let TRIP_STATE;      // undefined = da ricalcolare
+let LND = null;      // meteo di Londra: { temp, label }
+let lndAt = 0;
+function updateTrip() {
+  const b = document.body;
+  const on = !!CONFIG.trip && b.classList.contains("londra");
+  const st = on ? tripState() : null;
+  if (st !== TRIP_STATE) {
+    TRIP_STATE = st;
+    b.classList.toggle("londra-prima", st === "prima");
+    b.classList.toggle("londra-via", st === "via");
+    b.classList.toggle("londra-coppia", st === "prima" || st === "dopo");
+    const msg = st && CONFIG.trip.messages && CONFIG.trip.messages[st];
+    if (msg && !b.classList.contains("compleanno") && !b.classList.contains("anniversario")) {
+      const an = $("anniversary");
+      an.hidden = false;
+      an.textContent = msg;
+    }
+  }
+  if (on && st === "via") {
+    if (!LND || Date.now() - lndAt > 15 * 60000) loadLondra();
+    renderLondra();
+  } else {
+    $("londraNow").hidden = true;
+  }
+}
+
+async function loadLondra() {
+  const T = CONFIG.trip;
+  lndAt = Date.now();
+  if (!T || !CONFIG.weather) return;
+  try {
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + T.lat + "&longitude=" + T.lon +
+      "&current=temperature_2m,weather_code&timezone=" + encodeURIComponent(T.tz);
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return;
+    const j = await res.json();
+    if (j && j.current) {
+      LND = { temp: j.current.temperature_2m, label: (WMO[j.current.weather_code] || { l: "" }).l };
+      renderLondra();
+    }
+  } catch (e) { /* senza rete il riquadro resta nascosto */ }
+}
+
+function renderLondra() {
+  const T = CONFIG.trip, el = $("londraNow");
+  if (!T || !LND || typeof LND.temp !== "number") { el.hidden = true; return; }
+  const ora = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: T.tz }).format(new Date());
+  el.textContent = "A " + T.city + " ora: " + Math.round(LND.temp) + "°" + (LND.label ? " · " + LND.label : "") + " · sono le " + ora;
+  el.hidden = false;
+}
+
+// L'aereo con la bandiera inglese sulla coda e Popo al finestrino. dir: "out" (verso Londra) o "back".
+function planeSvg(dir) {
+  const out = dir === "out";
+  const text = out ? "BUON VIAGGIO!" : "BENTORNATO POPO!";
+  const w = Math.round(text.length * 5.1 + 10);
+  const bx = out ? 46 : -46 - w;                      // lo striscione sta dietro all'aereo
+  return '<g transform="scale(1.05)">' +
+    '<g transform="scale(' + (out ? -1 : 1) + ' 1)">' +
+      '<path d="M-6 4L-20 16H-12L12 5Z" fill="#DCE5EC" stroke="#8FA0AD" stroke-width=".6"/><ellipse cx="-4" cy="11" rx="4" ry="2.4" fill="#C6D1DA"/>' +
+      '<clipPath id="pfin"><polygon points="-36,-5 -43,-22 -27,-22 -22,-7"/></clipPath>' +
+      '<polygon points="-36,-5 -43,-22 -27,-22 -22,-7" fill="#1F3A93"/>' +
+      '<g clip-path="url(#pfin)"><use href="#ujack" transform="translate(-43 -22) scale(.36 .4)"/></g>' +
+      '<path d="M-36 0Q-36 -7 -26 -7H24Q38 -7 44 -1Q44 4 36 6H-26Q-36 6 -36 0Z" fill="#F7FAFC" stroke="#8FA0AD" stroke-width=".8"/>' +
+      '<path d="M-34 2.6H40" stroke="#1F3A93" stroke-width="1.6"/><path d="M-34 4.4H36" stroke="#C8102E" stroke-width=".8"/>' +
+      '<path d="M33 -4.8Q38 -4.8 40.6 -1.8L33 -1.8Z" fill="#3C5A78"/>' +
+      '<g fill="#5D88B5"><circle cx="-24" cy="-2" r="1.7"/><circle cx="-16" cy="-2" r="1.7"/><circle cx="0" cy="-2" r="1.7"/><circle cx="8" cy="-2" r="1.7"/><circle cx="16" cy="-2" r="1.7"/><circle cx="24" cy="-2" r="1.7"/></g>' +
+      '<circle cx="-8" cy="-2" r="2.9" fill="#9FC3E6"/><circle cx="-8" cy="-1.5" r="1.8" fill="#F2C9A0"/><path d="M-10 -2.2Q-8 -5.4 -6 -2.2Z" fill="#D1495B"/>' +
+    '</g>' +
+    '<g transform="translate(' + bx + ' -4)"><path d="M' + (out ? -3 : w + 3) + ' 5.5H' + (out ? 0 : w) + '" stroke="#8FA0AD" stroke-width=".8"/>' +
+      '<rect width="' + w + '" height="11" rx="1.6" fill="#fff" stroke="#C8102E" stroke-width="1"/>' +
+      '<text x="' + (w / 2) + '" y="8" text-anchor="middle" font-size="7" font-weight="700" font-family="system-ui,sans-serif" fill="#1F3A93">' + text + '</text></g>' +
+  '</g>';
+}
+
+function planeFly(dir) {
+  if (reduceMotion) return;
+  const layer = $("flyers");
+  if (layer.querySelector(".plane-volo")) return;
+  const g = document.createElementNS(SVGNS, "g");
+  g.setAttribute("class", "plane-volo " + (dir === "out" ? "plane-out" : "plane-back"));
+  g.innerHTML = planeSvg(dir);
+  g.addEventListener("animationend", e => { if (e.target === g) g.remove(); });
+  layer.appendChild(g);
+}
+
+// L'aereo passa davvero all'ora del decollo e a quella dell'atterraggio (anche aprendo la pagina in quel momento).
+let planeOutDone = false, planeBackDone = false, planeTapOut = true;
+function tripTick() {
+  const T = CONFIG.trip;
+  if (T && document.body.classList.contains("londra") && !document.hidden) {
+    const v = wallMinutes(simNow()), a = parseWall(T.from), b = parseWall(T.to);
+    if (!planeOutDone && v >= a && v <= a + 15) { planeOutDone = true; planeFly("out"); }
+    if (!planeBackDone && v >= b - 25 && v <= b) { planeBackDone = true; planeFly("back"); }
+  }
+  setTimeout(tripTick, 15000);
+}
+
 function scheduleSanta(first) {
   setTimeout(() => {
     if (!document.hidden) {
@@ -2828,6 +3093,7 @@ function popHearts(x, y, n, spread) {
 function skyTap() {
   if (document.body.classList.contains("babbo")) { santaFly(); return; }
   if (document.body.classList.contains("befana")) { befanaFly(); return; }
+  if (document.body.classList.contains("londra")) { planeFly(planeTapOut ? "out" : "back"); planeTapOut = !planeTapOut; return; }
   if (document.body.classList.contains("sanvalentino")) {
     popHearts(70 + Math.random() * 120, 170 + Math.random() * 60, 4, 14);
     popHearts(250 + Math.random() * 120, 150 + Math.random() * 60, 4, 14);
@@ -2869,12 +3135,14 @@ function initCreatures() {
   scheduleBirds(true);
   scheduleSanta(true);
   scheduleLove();
+  tripTick();
   scheduleFireworks();
   activate($("hitCat"), petCat);
   activate($("hitCouple"), () => {
     popHearts(222, 316, 5, 9);
     if (document.body.classList.contains("capodanno")) launchFirework(60 + Math.random() * 360, 50 + Math.random() * 100, true);
   });
+  activate($("hitPopa"), () => popHearts(238, 326, 4, 10));
   activate($("hitSky"), skyTap);
   updateCreatures();
 }
@@ -3259,6 +3527,7 @@ function refresh() {
     if (new Date() < target) renderWhen();
   }
   applyDaylight();
+  updateTrip();
   renderSteps();
   setDoor(doorProgress());
   if (new Date() >= target) render();
