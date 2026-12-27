@@ -425,7 +425,8 @@
 
   /* Weekend a Londra: londra = decorazioni generali; -prima = valigia; -via = Popa sola; -coppia = i due Popi insieme */
   .deco-londra, .deco-londrap, .deco-londrav, .deco-londrac { display: none; }
-  .deco-pasquetta, .deco-uova, .deco-traguardo { display: none; }
+  .deco-pasquetta, .deco-uova, .deco-traguardo, .deco-donna { display: none; }
+  body.donna .deco-donna { display: block; }
   body.traguardo .deco-traguardo { display: block; }
   body.pasquetta .deco-pasquetta { display: block; }
   body.pasqua .deco-uova { display: block; }
@@ -526,6 +527,24 @@
   @keyframes uovopop { 0% { opacity: 1; transform: translateY(0) scale(1); } 40% { opacity: 1; transform: translateY(-16px) scale(1.5); } 100% { opacity: 0; transform: translateY(-26px) scale(.4); } }
   #uova.fatto { font-weight: 700; }
 
+  /* Pannello nascosto "Rivedi una scena" (5 tocchi sul titolo, oppure ?rivedi=1) */
+  .who { -webkit-tap-highlight-color: transparent; user-select: none; }
+  .replay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(15, 25, 24, .55); }
+  .replay[hidden] { display: none; }
+  .replay-box { width: min(24rem, 100%); max-height: 82vh; overflow: auto; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 1.2rem 1.1rem 1rem; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+  .replay-box h2 { margin: 0 0 .25rem; font-size: 1.15rem; }
+  .replay-sub { margin: 0 0 .8rem; font-size: .9rem; color: var(--ink-soft); }
+  .replay-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .replay-box li button { width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid var(--ink-soft); border-radius: 12px; padding: .6rem .75rem; cursor: pointer; }
+  .replay-box li button:hover, .replay-box li button:focus-visible { border-color: var(--brass); outline: 2px solid var(--brass); outline-offset: 0; }
+  .replay-box li .em { font-size: 1.35rem; line-height: 1; }
+  .replay-box li .lb { flex: 1; font-weight: 600; }
+  .replay-box li .dt { font-size: .8rem; color: var(--ink-soft); white-space: nowrap; }
+  .replay-close { margin-top: .9rem; width: 100%; font: inherit; font-weight: 600; color: var(--paper); background: var(--ink); border: 0; border-radius: 12px; padding: .65rem; cursor: pointer; }
+  .replay-pill { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 1rem; z-index: 55; display: flex; align-items: center; gap: .6rem; max-width: calc(100vw - 1.5rem); background: var(--ink); color: var(--paper); border-radius: 999px; padding: .45rem .5rem .45rem .95rem; font-size: .88rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+  .replay-pill[hidden] { display: none; }
+  .replay-pill button { font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 0; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; white-space: nowrap; }
+
   /* Traguardi del countdown: palloncini legati alla porta, con i giorni che mancano */
   .balloons-sway { animation: balloonsway 4.6s ease-in-out infinite; }
   .balloons-sway .b2 { animation: balloonbob 3.4s ease-in-out infinite; }
@@ -587,7 +606,7 @@
   body.compleanno .deco-compleanno { display: block; }
   body.compleanno .deco-halloween, body.compleanno .deco-natale, body.compleanno .deco-carnevale,
   body.compleanno .deco-pasqua, body.compleanno .deco-liberazione, body.compleanno .deco-lavoratori,
-  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra, body.compleanno .deco-pasquetta, body.compleanno .deco-uova, body.compleanno .deco-traguardo,
+  body.compleanno .deco-befana, body.compleanno .deco-sanvalentino, body.compleanno .deco-londra, body.compleanno .deco-pasquetta, body.compleanno .deco-uova, body.compleanno .deco-traguardo, body.compleanno .deco-donna,
   body.compleanno .deco.pumpkins { display: none; }
 
   .birthday {
@@ -1697,9 +1716,16 @@
             </g></g></g>
           </g>
 
+          <!-- 8 MARZO: mazzo di mimosa e ghirlanda di mimosa lungo la gronda -->
+          <g class="deco deco-donna">
+            <path d="M118 214Q138 226 158 214Q178 226 198 214Q218 226 238 214Q258 226 278 214Q298 226 318 214Q338 226 358 214" fill="none" stroke="#7E9A5E" stroke-width="1.1"/>
+            <path d="M118.0 220.3q2 3 4 .5M126.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="122.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="121.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="123.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M124.0 222.5q2 3 4 .5M132.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="128.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="127.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="129.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M130.0 220.3q2 3 4 .5M138.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="134.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="133.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="135.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M138.0 220.3q2 3 4 .5M146.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="142.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="141.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="143.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M144.0 222.5q2 3 4 .5M152.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="148.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="147.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="149.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M150.0 220.3q2 3 4 .5M158.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="154.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="153.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="155.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M158.0 220.3q2 3 4 .5M166.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="162.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="161.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="163.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M164.0 222.5q2 3 4 .5M172.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="168.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="167.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="169.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M170.0 220.3q2 3 4 .5M178.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="174.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="173.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="175.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M178.0 220.3q2 3 4 .5M186.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="182.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="181.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="183.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M184.0 222.5q2 3 4 .5M192.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="188.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="187.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="189.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M190.0 220.3q2 3 4 .5M198.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="194.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="193.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="195.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M198.0 220.3q2 3 4 .5M206.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="202.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="201.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="203.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M204.0 222.5q2 3 4 .5M212.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="208.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="207.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="209.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M210.0 220.3q2 3 4 .5M218.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="214.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="213.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="215.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M218.0 220.3q2 3 4 .5M226.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="222.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="221.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="223.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M224.0 222.5q2 3 4 .5M232.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="228.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="227.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="229.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M230.0 220.3q2 3 4 .5M238.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="234.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="233.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="235.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M238.0 220.3q2 3 4 .5M246.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="242.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="241.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="243.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M244.0 222.5q2 3 4 .5M252.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="248.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="247.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="249.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M250.0 220.3q2 3 4 .5M258.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="254.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="253.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="255.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M258.0 220.3q2 3 4 .5M266.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="262.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="261.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="263.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M264.0 222.5q2 3 4 .5M272.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="268.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="267.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="269.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M270.0 220.3q2 3 4 .5M278.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="274.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="273.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="275.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M278.0 220.3q2 3 4 .5M286.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="282.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="281.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="283.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M284.0 222.5q2 3 4 .5M292.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="288.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="287.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="289.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M290.0 220.3q2 3 4 .5M298.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="294.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="293.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="295.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M298.0 220.3q2 3 4 .5M306.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="302.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="301.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="303.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M304.0 222.5q2 3 4 .5M312.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="308.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="307.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="309.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M310.0 220.3q2 3 4 .5M318.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="314.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="313.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="315.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M318.0 220.3q2 3 4 .5M326.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="322.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="321.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="323.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M324.0 222.5q2 3 4 .5M332.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="328.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="327.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="329.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M330.0 220.3q2 3 4 .5M338.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="334.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="333.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="335.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M338.0 220.3q2 3 4 .5M346.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="342.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="341.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="343.0" cy="223.0" r="0.8" fill="#E8B923"/><path d="M344.0 222.5q2 3 4 .5M352.0 222.5q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="348.0" cy="224.5" r="2.6" fill="#F6CF3C"/><circle cx="347.1" cy="223.7" r="1.0" fill="#FFE98A"/><circle cx="349.0" cy="225.2" r="0.8" fill="#E8B923"/><path d="M350.0 220.3q2 3 4 .5M358.0 220.3q-2 3 -4 .5" stroke="#5E9A4C" stroke-width="1.1" fill="none"/><circle cx="354.0" cy="222.3" r="2.6" fill="#F6CF3C"/><circle cx="353.1" cy="221.6" r="1.0" fill="#FFE98A"/><circle cx="355.0" cy="223.0" r="0.8" fill="#E8B923"/>
+            <g transform="translate(278 372)"><ellipse cx="0" cy="0.6" rx="6" ry="1.6" fill="#000" opacity=".12"/><path d="M0 -8L-10.5 -21.4" stroke="#5E9A4C" stroke-width="1.5" stroke-linecap="round"/><path d="M0 -8L-6.2 -27.0" stroke="#5E9A4C" stroke-width="1.5" stroke-linecap="round"/><path d="M0 -8L0.0 -30.0" stroke="#5E9A4C" stroke-width="1.5" stroke-linecap="round"/><path d="M0 -8L6.2 -27.0" stroke="#5E9A4C" stroke-width="1.5" stroke-linecap="round"/><path d="M0 -8L10.5 -21.4" stroke="#5E9A4C" stroke-width="1.5" stroke-linecap="round"/><circle cx="-13.0" cy="-27.0" r="3.3" fill="#F6CF3C"/><circle cx="-14.2" cy="-28.0" r="1.3" fill="#FFE98A"/><circle cx="-11.7" cy="-26.2" r="1.0" fill="#E8B923"/><circle cx="-7.0" cy="-31.0" r="3.3" fill="#F6CF3C"/><circle cx="-8.2" cy="-32.0" r="1.3" fill="#FFE98A"/><circle cx="-5.7" cy="-30.2" r="1.0" fill="#E8B923"/><circle cx="0.0" cy="-33.0" r="3.3" fill="#F6CF3C"/><circle cx="-1.2" cy="-34.0" r="1.3" fill="#FFE98A"/><circle cx="1.3" cy="-32.2" r="1.0" fill="#E8B923"/><circle cx="7.0" cy="-31.0" r="3.3" fill="#F6CF3C"/><circle cx="5.8" cy="-32.0" r="1.3" fill="#FFE98A"/><circle cx="8.3" cy="-30.2" r="1.0" fill="#E8B923"/><circle cx="13.0" cy="-27.0" r="3.3" fill="#F6CF3C"/><circle cx="11.8" cy="-28.0" r="1.3" fill="#FFE98A"/><circle cx="14.3" cy="-26.2" r="1.0" fill="#E8B923"/><circle cx="-10.0" cy="-22.0" r="3.3" fill="#F6CF3C"/><circle cx="-11.2" cy="-23.0" r="1.3" fill="#FFE98A"/><circle cx="-8.7" cy="-21.2" r="1.0" fill="#E8B923"/><circle cx="-3.0" cy="-26.0" r="3.3" fill="#F6CF3C"/><circle cx="-4.2" cy="-27.0" r="1.3" fill="#FFE98A"/><circle cx="-1.7" cy="-25.2" r="1.0" fill="#E8B923"/><circle cx="4.0" cy="-25.0" r="3.3" fill="#F6CF3C"/><circle cx="2.8" cy="-26.0" r="1.3" fill="#FFE98A"/><circle cx="5.3" cy="-24.2" r="1.0" fill="#E8B923"/><circle cx="10.0" cy="-21.0" r="3.3" fill="#F6CF3C"/><circle cx="8.8" cy="-22.0" r="1.3" fill="#FFE98A"/><circle cx="11.3" cy="-20.2" r="1.0" fill="#E8B923"/><circle cx="0.0" cy="-20.0" r="3.3" fill="#F6CF3C"/><circle cx="-1.2" cy="-21.0" r="1.3" fill="#FFE98A"/><circle cx="1.3" cy="-19.2" r="1.0" fill="#E8B923"/><circle cx="-14.0" cy="-18.0" r="3.3" fill="#F6CF3C"/><circle cx="-15.2" cy="-19.0" r="1.3" fill="#FFE98A"/><circle cx="-12.7" cy="-17.2" r="1.0" fill="#E8B923"/><circle cx="14.0" cy="-17.0" r="3.3" fill="#F6CF3C"/><circle cx="12.8" cy="-18.0" r="1.3" fill="#FFE98A"/><circle cx="15.3" cy="-16.2" r="1.0" fill="#E8B923"/><path d="M-5 -12Q-9 -13 -11 -16M5 -12Q9 -13 11 -16" stroke="#5E9A4C" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-8 -14L8 -14L2 0L-2 0Z" fill="#F7EFE0" stroke="#CDBFA5" stroke-width=".7"/><path d="M-7 -11L7 -11" stroke="#E98AA0" stroke-width="2"/><path d="M0 -11q-3 3 -5 2M0 -11q3 3 5 2" fill="none" stroke="#E98AA0" stroke-width="1.3" stroke-linecap="round"/></g>
+          </g>
+
           <!-- RICORRENZA: i due Popi, davanti alla porta -->
           <g>
-                  <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta">
+                  <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta deco-donna">
             <ellipse cx="240" cy="372.4" rx="26" ry="2.6" fill="#000" opacity=".13"/>
             <g transform="translate(224 372) scale(.92)">
               <rect x="-5" y="-14" width="4.2" height="12" fill="#2E4057"/><rect x="0.8" y="-14" width="4.2" height="12" fill="#2E4057"/>
@@ -1729,7 +1755,7 @@
           </g>
 
           <!-- RICORRENZA: cuoricino sopra i due Popi -->
-          <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta">
+          <g class="deco deco-anniversario deco-sanvalentino deco-londrac deco-pasquetta deco-donna">
             <g transform="translate(240 310)"><path class="love" d="M0 3C-5 -.6 -6.4 -3 -6.4 -5C-6.4 -7.6 -4 -9 -2 -9C-.7 -9 0 -8 0 -7.3C0 -8 .7 -9 2 -9C4 -9 6.4 -7.6 6.4 -5C6.4 -3 5 -.6 0 3Z" fill="#E5483C"/></g>
           </g>
 
@@ -1773,7 +1799,7 @@
           <g class="hit deco deco-natale" id="hitTree" role="button" tabindex="0" aria-label="L'albero di Natale: tocca per far brillare le luci">
             <title>L'albero</title><rect x="343" y="205" width="110" height="152"/>
           </g>
-          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino deco-londrac deco-pasquetta" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
+          <g class="hit deco deco-anniversario deco-regali deco-capodanno deco-sanvalentino deco-londrac deco-pasquetta deco-donna" id="hitCouple" role="button" tabindex="0" aria-label="I due Popi: tocca per i cuoricini">
             <title>I Popi</title><rect x="210" y="314" width="60" height="60"/>
           </g>
           <g class="hit deco deco-uova" id="hitUovo1" role="button" tabindex="0" aria-label="Un uovo nascosto dietro il cespuglio"><title>Un uovo!</title><rect x="139" y="315" width="24" height="20"/></g>
@@ -1827,6 +1853,17 @@
   </section>
 
 </main>
+
+<div class="replay" id="replay" hidden>
+  <div class="replay-box" role="dialog" aria-modal="true" aria-labelledby="replayTitle">
+    <h2 id="replayTitle">Rivedi una scena</h2>
+    <p class="replay-sub" id="replaySub">Le giornate già passate, come erano.</p>
+    <ul id="replayList"></ul>
+    <button class="replay-close" id="replayClose" type="button">Chiudi</button>
+  </div>
+</div>
+<div class="replay-pill" id="replayPill" hidden><span id="replayPillText"></span><button type="button" id="replayBack">Torna a oggi</button></div>
+
 
 <section class="steps" id="stepsSection">
   <h2>Le tappe</h2>
@@ -1915,6 +1952,8 @@ const CONFIG = {
                    message: "La Befana vien di notte… e stavolta si ferma anche da voi! 🧹" },
     sanvalentino: { from: "02-13",  to: "02-14",    emoji: "💘",         // festone di cuori, cuore sulla porta, i Popi fuori
                    message: "Buon San Valentino, Popi! 💘" },
+    donna:       { from: "03-08",   to: "03-08",    emoji: "🌼",          // mimosa per Popa
+                   message: "Auguri Popa, oggi la mimosa è tutta per te! 🌼💛" },
     londra:      { from: "01-29",   to: "01-31",    emoji: "✈️", year: 2027 }   // il weekend di Popo a Londra: vedi "trip" qui sotto
   },
 
@@ -1934,6 +1973,34 @@ const CONFIG = {
     { title: "Acquisto del letto", date: "2027-02-28", label: "fine febbraio" },
     { title: "Ultime pulizie", date: "2027-03-20", label: "metà marzo" },
     { title: "Prima notte", date: "target" }   // "target" = la data del countdown
+  ],
+
+  // Le scene che si possono rivedere dal pannello nascosto (5 tocchi sul titolo). Compaiono solo quando sono già passate.
+  // data = giorno, ora = ora di Roma da simulare. Per vederle tutte, anche quelle future: ?rivedi=tutte
+  replay: [
+    { emoji: "🎃", label: "Halloween",                       data: "2026-10-31", ora: "20:00" },
+    { emoji: "🎄", label: "L'albero di Natale",              data: "2026-12-08", ora: "18:00" },
+    { emoji: "💕", label: "Il mesiversario di dicembre",     data: "2026-12-16", ora: "16:00" },
+    { emoji: "🎅", label: "La vigilia di Natale",            data: "2026-12-24", ora: "17:00" },
+    { emoji: "🎁", label: "Natale",                          data: "2026-12-25", ora: "10:00" },
+    { emoji: "🎆", label: "Capodanno",                       data: "2026-12-31", ora: "23:50" },
+    { emoji: "🧹", label: "La Befana",                       data: "2027-01-05", ora: "20:30" },
+    { emoji: "💕", label: "Il mesiversario di gennaio",      data: "2027-01-16", ora: "15:00" },
+    { emoji: "✈️", label: "Londra: la partenza di Popo",     data: "2027-01-29", ora: "19:35" },
+    { emoji: "☕", label: "Londra: Popa aspetta",            data: "2027-01-30", ora: "14:00" },
+    { emoji: "🏠", label: "Londra: il ritorno",              data: "2027-01-31", ora: "19:50" },
+    { emoji: "🎂", label: "Il compleanno del 5 febbraio",    data: "2027-02-05", ora: "12:00" },
+    { emoji: "🎭", label: "Carnevale",                       data: "2027-02-08", ora: "12:00" },
+    { emoji: "🎈", label: "Mancano 50 giorni",               data: "2027-02-10", ora: "12:00" },
+    { emoji: "💘", label: "San Valentino",                   data: "2027-02-14", ora: "12:00" },
+    { emoji: "💕", label: "Il mesiversario di febbraio",     data: "2027-02-16", ora: "15:00" },
+    { emoji: "🎈", label: "Mancano 30 giorni",               data: "2027-03-02", ora: "12:00" },
+    { emoji: "🌼", label: "L'8 marzo",                       data: "2027-03-08", ora: "12:00" },
+    { emoji: "💕", label: "Il mesiversario di marzo",        data: "2027-03-16", ora: "15:00" },
+    { emoji: "🎈", label: "Manca una settimana",             data: "2027-03-25", ora: "12:00" },
+    { emoji: "🐰", label: "Il giorno prima di Pasqua",       data: "2027-03-27", ora: "12:00" },
+    { emoji: "🐣", label: "Pasqua",                          data: "2027-03-28", ora: "12:00" },
+    { emoji: "🧺", label: "Pasquetta",                       data: "2027-03-29", ora: "12:00" }
   ],
 
   // Traguardi: nei giorni in cui mancano esattamente questi giorni all'arrivo compaiono i palloncini col numero.
@@ -2321,6 +2388,8 @@ function shape(kind, c) {
       return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#B9CADB" stroke-width="1.5"/></svg>';
     case "petal":
       return '<svg viewBox="0 0 24 24"><path d="M12 2C21 6 21 17 12 22C3 17 3 6 12 2Z" fill="' + c + '"/></svg>';
+    case "mimosa":
+      return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#F6CF3C"/><circle cx="9" cy="9.5" r="2.6" fill="#FFE98A"/><circle cx="15" cy="14" r="2" fill="#E8B923"/></svg>';
     case "heart":
       return '<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 7.6C2 4.6 4.3 3 6.6 3C9 3 11 4.4 12 6.2C13 4.4 15 3 17.4 3C19.7 3 22 4.6 22 7.6C22 11 20 15 12 21Z" fill="' + c + '"/></svg>';
     default:
@@ -2419,6 +2488,24 @@ function initScene(key) {
 
 // Coriandoli che cadono durante il Carnevale (si sommano ai fiocchi, alle foglie...).
 // San Valentino: cuoricini rosa e rossi che scendono piano insieme alla neve.
+function addMimosa() {
+  const n = window.innerWidth < 720 ? 8 : 14;
+  const sky = $("sky");
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "fall";
+    const size = 9 + Math.random() * 8, dur = 12 + Math.random() * 9;
+    p.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+    p.style.setProperty("--y", (Math.random() * 95).toFixed(1) + "vh");
+    p.style.setProperty("--s", size.toFixed(0) + "px");
+    p.style.setProperty("--d", dur.toFixed(1) + "s");
+    p.style.setProperty("--dl", (-Math.random() * dur).toFixed(1) + "s");
+    p.style.setProperty("--sw", (3 + Math.random() * 3).toFixed(1) + "s");
+    p.style.setProperty("--o", "0.95");
+    p.innerHTML = shape("mimosa");
+    sky.appendChild(p);
+  }
+}
 function addHearts() {
   const cols = ["#E5483C", "#F08AA5", "#FF6B8B", "#D1495B", "#F7B4C6"];
   const n = window.innerWidth < 720 ? 8 : 14;
@@ -2511,6 +2598,7 @@ function initSeason() {
   initScene(key);
   if (feste.indexOf("carnevale") >= 0 || compleanni.length || traguardo) addConfetti();
   if (feste.indexOf("sanvalentino") >= 0 && !compleanni.length) addHearts();
+  if (feste.indexOf("donna") >= 0 && !compleanni.length) addMimosa();
   $("who").textContent = CONFIG.names + " · " + s.emoji + " " + s.label +
     feste.filter(k => CONFIG.holidays[k].emoji).map(k => " " + CONFIG.holidays[k].emoji).join("") + (compleanni.length ? " 🎂" : "") + (ricorrenze.length ? " 💕" : "");
 
@@ -3175,6 +3263,63 @@ function chickTap() {
   snd("peep");
 }
 
+/* ---------- Rivedere le scene passate ---------- */
+// Cinque tocchi veloci sul titolo in alto (o l'indirizzo con ?rivedi=1) aprono l'elenco delle giornate già passate.
+function realToday() { return zoned(new Date(), CONFIG.place.tz); }
+function dateLabel(iso) {
+  const a = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(a[0], a[1] - 1, a[2])));
+}
+function replayScenes() {
+  const all = new URLSearchParams(location.search).get("rivedi") === "tutte";
+  const r = realToday(), now = r.y * 10000 + r.m * 100 + r.d;
+  return (CONFIG.replay || []).filter(sc => all || Number(sc.data.replace(/-/g, "")) < now);
+}
+function goScene(sc) {
+  location.href = location.pathname + "?data=" + sc.data + (sc.ora ? "&ora=" + sc.ora : "");
+}
+function openReplay() {
+  const list = $("replayList"), box = $("replay");
+  list.replaceChildren();
+  const scenes = replayScenes();
+  $("replaySub").textContent = scenes.length ? "Le giornate già passate, come erano." : "Per ora non c'è ancora niente da rivedere.";
+  scenes.forEach(sc => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="em"></span><span class="lb"></span><span class="dt"></span>';
+    b.children[0].textContent = sc.emoji; b.children[1].textContent = sc.label; b.children[2].textContent = dateLabel(sc.data);
+    b.addEventListener("click", () => goScene(sc));
+    li.appendChild(b); list.appendChild(li);
+  });
+  box.hidden = false;
+  const first = list.querySelector("button");
+  (first || $("replayClose")).focus();
+}
+function closeReplay() { $("replay").hidden = true; }
+
+function initReplay() {
+  // 5 tocchi in 3 secondi sul titolo
+  let taps = [];
+  $("who").addEventListener("click", () => {
+    const t = Date.now();
+    taps = taps.filter(x => t - x < 3000); taps.push(t);
+    if (taps.length >= 5) { taps = []; openReplay(); }
+  });
+  $("replayClose").addEventListener("click", closeReplay);
+  $("replay").addEventListener("click", e => { if (e.target === $("replay")) closeReplay(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeReplay(); });
+
+  // Quando stai rivedendo una giornata, una pillola in basso per tornare a oggi.
+  const q = new URLSearchParams(location.search), dp = q.get("data");
+  if (dp && /^\d{4}-\d{2}-\d{2}$/.test(dp)) {
+    const sc = (CONFIG.replay || []).find(x => x.data === dp && (!q.get("ora") || x.ora === q.get("ora")));
+    $("replayPillText").textContent = "👀 Stai rivedendo: " + (sc ? sc.label : dateLabel(dp));
+    $("replayPill").hidden = false;
+    $("replayBack").addEventListener("click", () => { location.href = location.pathname; });
+  }
+  if (q.get("rivedi")) openReplay();
+}
+
 /* ---------- Weekend a Londra ---------- */
 // "Adesso" a Roma, con le anteprime ?data=... e ?ora=... applicate.
 function simNow() {
@@ -3461,6 +3606,7 @@ function initCreatures() {
     if (eggsFound().length >= EGG_POS.length) { saveEggs([]); renderEggs(); }
   });
   scheduleBunny(true);
+  initReplay();
   activate($("hitSky"), skyTap);
   updateCreatures();
 }
